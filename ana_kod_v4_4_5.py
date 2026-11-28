@@ -585,6 +585,7 @@ def main():
   body.simple-view #toggleGenreAddSidebarBtn,
   body.simple-view #showHiddenLabel,
   body.simple-view #multiSelectLabel,
+  body.simple-view #sameMoviesSideBySideLabel,
   body.simple-view #recentMoviesDropdown,
   body.simple-view #editorLinkBtn,
   body.simple-view #exportDataBtn,
@@ -598,6 +599,7 @@ def main():
   body.table-view #toggleGenreAddSidebarBtn,
   body.table-view #showHiddenLabel,
   body.table-view #multiSelectLabel,
+  body.table-view #sameMoviesSideBySideLabel,
   body.table-view #recentMoviesDropdown,
   body.table-view #editorLinkBtn,
   body.table-view #exportDataBtn,
@@ -655,6 +657,41 @@ def main():
   }
   body.simple-view .add-movie-to-genre-card {
     min-height: 360px;
+  }
+  .simple-vertical-domain {
+    display: none;
+  }
+body.simple-view .simple-vertical-domain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    right: auto;
+    top: 30px;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: rgba(16, 16, 16, 0.55);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    border-radius: 4px;
+    padding: 2px 7px;
+    height: 17px;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    user-select: none;
+    text-decoration: underline;
+  }
+  body.simple-view .simple-vertical-domain:hover {
+    background: #1e3a8a;
+    color: #fff;
   }
 
   body.no-image-view .movie-card {
@@ -789,6 +826,14 @@ def main():
   }
   table.archive-data-table tbody tr.related-secondary-row .tbl-title-link {
     color: #5eead4;
+  }
+  table.archive-data-table tbody tr.same-movie-secondary-row .tbl-title-link,
+  table.archive-data-table tbody tr .tbl-title-link.same-movie-secondary-title {
+    color: #93c5fd !important;
+  }
+  table.archive-data-table tbody tr.same-movie-secondary-row .tbl-title-link:hover,
+  table.archive-data-table tbody tr .tbl-title-link.same-movie-secondary-title:hover {
+    color: #ffffff !important;
   }
   table.archive-data-table tbody tr.related-secondary-row:hover {
     background: #213942 !important;
@@ -1450,6 +1495,13 @@ def main():
 
   .movie-title { color: #fff; text-decoration: none; font-weight: bold; font-size: 13px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; height: 34px; }
   .movie-title:hover { color: var(--accent-color); }
+  .movie-title.same-movie-secondary-title { color: #fff !important; }
+  .movie-title.same-movie-secondary-title:hover { color: var(--accent-color) !important; }
+  .movie-card.same-movie-secondary-card {
+    outline: 4px solid #00ffff;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.85);
+    z-index: 22;
+  }
   .meta-info { color: #f5c518; font-weight: bold; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
   .film-id-badge { background: #333; color: #aaa; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
   .summary-text { color: #aaa; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12px; line-height: 16px; height: 32px; max-height: 32px; margin-top: 2px; }
@@ -1829,6 +1881,7 @@ def main():
       <span>☑️ Çoklu Seçim</span>
     </label>
 
+
     <div class="last-id-container">
       <span>Son ID:</span>
       <input type="number" id="lastIdInput" min="1" placeholder="ID">
@@ -1853,6 +1906,7 @@ def main():
       <button type="button" id="toggleFilmSearchSidebarBtn" class="btn-go" title="Sağ yan panelde türlere göre film ara">🔍 Film Ara</button>
       <button type="button" id="toggleGenreAddSidebarBtn" class="btn-go" title="Sağ yan panelde (4 kolon) seçili filme tür ekle/yönet">🏷️ Tür Ekle</button>
       <button type="button" id="toggleRelatedSideBySideBtn" class="btn-go" title="Seri veya remake ilişkili filmleri filtre/aramaya dahil edip ilk filmin yanına sırala">🔗 İlişkililer Yanyana</button>
+      <button type="button" id="toggleSameMoviesSideBySideBtn" class="btn-go" title="Aktifken mevcut sıralamaya göre gelen filmin yanına isim benzerliği algoritmasıyla eşleşen filmleri toplar">👯 Aynı Filmler Yanyana</button>
       <a href="film_editor.html" target="_blank" class="btn-go" id="editorLinkBtn" title="details.js Veri Düzenleyicisini Aç">🎬 Film Editörü</a>
       <label class="last-id-container" id="viewModeLabel" title="Görünüm modunu seçin" style="background: #1a1a1a; border-color: #444; color: #f5c518; font-weight: bold;">
         <span>Görünüm</span>
@@ -2536,6 +2590,18 @@ def main():
   function toggleRelatedSideBySide() {
     isRelatedSideBySideMode = !isRelatedSideBySideMode;
     applyRelatedSideBySideUI();
+    renderMovies(false);
+  }
+
+  function applySameMoviesSideBySideUI() {
+    const btn = document.getElementById("toggleSameMoviesSideBySideBtn");
+    if (!btn) return;
+    btn.classList.toggle("is-side-by-side", !!isSameMoviesSideBySideMode);
+  }
+
+  function toggleSameMoviesSideBySide() {
+    isSameMoviesSideBySideMode = !isSameMoviesSideBySideMode;
+    applySameMoviesSideBySideUI();
     renderMovies(false);
   }
 
@@ -5690,6 +5756,108 @@ def main():
   }
 
   let relatedSecondaryMovieIdsSet = new Set();
+  let isSameMoviesSideBySideMode = false;
+  let sameNameSecondaryMovieIdsSet = new Set();
+
+  const TITLE_NOISE_WORDS = new Set([
+    "izle", "full", "hd", "film", "filmi", "turkce", "türkçe", "dublaj",
+    "altyazi", "altyazili", "altyazılı", "1080p", "720p", "4k", "tek",
+    "parca", "parça", "part", "bolum", "bölüm", "ozel", "özel", "sansursuz",
+    "sansürsüz", "yerli", "yabanci", "yabancı", "sinema", "cekim", "çekim",
+    "the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "with", "by", "ve", "ile", "bir"
+  ]);
+
+  function normalizeTitleForSimilarity(rawTitle) {
+    if (!rawTitle) return { cleanStr: "", tokens: [] };
+    let s = String(rawTitle)
+      .toLocaleLowerCase("tr-TR")
+      .replace(/['’"“”`´.,:;!?()\[\]{}\-–—_/\\|+*~^#%&$@=<>]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const rawTokens = s.split(" ").filter(Boolean);
+    const filteredTokens = rawTokens.filter(tok => {
+      if (TITLE_NOISE_WORDS.has(tok)) return false;
+      if (/^(19|20)\d{2}$/.test(tok)) return false;
+      if (tok.length <= 1) return false;
+      return true;
+    });
+
+    const finalTokens = filteredTokens.length > 0 ? filteredTokens : rawTokens;
+    return {
+      cleanStr: finalTokens.join(" "),
+      tokens: finalTokens
+    };
+  }
+
+  function areTitlesSameMovie(infoA, infoB) {
+    if (!infoA.cleanStr || !infoB.cleanStr) return false;
+    if (infoA.cleanStr === infoB.cleanStr) return true;
+
+    const setA = new Set(infoA.tokens);
+    const setB = new Set(infoB.tokens);
+    if (setA.size === 0 || setB.size === 0) return false;
+
+    if (setA.size === 1 || setB.size === 1) {
+      return infoA.cleanStr === infoB.cleanStr;
+    }
+
+    let intersection = 0;
+    setA.forEach(t => {
+      if (setB.has(t)) intersection++;
+    });
+
+    const minSize = Math.min(setA.size, setB.size);
+    const unionSize = setA.size + setB.size - intersection;
+    const jaccard = intersection / unionSize;
+    const overlapCoeff = intersection / minSize;
+
+    // En az 2 ayırt edici kelime ortak olmalı ve oran yüksek olmalı
+    if (intersection >= 2 && overlapCoeff >= 0.80 && jaccard >= 0.50) return true;
+    if (intersection >= 3 && jaccard >= 0.65) return true;
+
+    return false;
+  }
+
+  function arrangeSameMoviesSideBySide(movieList, sort1, sort2) {
+    sameNameSecondaryMovieIdsSet = new Set();
+    if (!Array.isArray(movieList) || movieList.length <= 1) {
+      return movieList;
+    }
+
+    const n = movieList.length;
+    const normInfos = movieList.map(m => normalizeTitleForSimilarity(m.film_name));
+    const visited = new Array(n).fill(false);
+    const result = [];
+
+    // Geçişli zincirleme yerine yalnızca merkez filmle doğrudan eşleşenleri grupla
+    for (let i = 0; i < n; i++) {
+      if (visited[i]) continue;
+      visited[i] = true;
+      const cluster = [movieList[i]];
+
+      for (let j = i + 1; j < n; j++) {
+        if (visited[j]) continue;
+        if (areTitlesSameMovie(normInfos[i], normInfos[j])) {
+          visited[j] = true;
+          cluster.push(movieList[j]);
+        }
+      }
+
+      if (cluster.length > 1) {
+        if (sort1 !== "default" || sort2 !== "default") {
+          cluster.sort((a, b) => compareMoviesByCurrentSort(a, b, sort1, sort2));
+        }
+        for (let k = 1; k < cluster.length; k++) {
+          sameNameSecondaryMovieIdsSet.add(String(cluster[k].film_ID));
+        }
+      }
+
+      cluster.forEach(cm => result.push(cm));
+    }
+
+    return result;
+  }
 
   function arrangeMoviesWithRelationsSideBySide(movieList, showHidden, sort1, sort2) {
     relatedSecondaryMovieIdsSet = new Set();
@@ -5785,6 +5953,9 @@ def main():
     const fid = String(movie.film_ID);
     const card = document.createElement("div");
     card.className = "movie-card";
+    if (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) {
+      card.classList.add("same-movie-secondary-card");
+    }
     if (persistentHighlightedMovieId && String(persistentHighlightedMovieId) === fid) {
       card.classList.add("highlight");
     }
@@ -5843,9 +6014,11 @@ def main():
     const eyeBtnTitle = isHidden ? "Gizli (Tekrar görünür yapmak için tıkla)" : "Bu filmi gizle";
     const eyeBtnIcon = isHidden ? "🙈" : "👁️";
 
-    const positionBadgeHtml = (positionIndex !== null && totalCount !== null)
-      ? `<div class="card-position-badge" data-poster-url="${escapeHtml(posterUrl)}" title="Mevcut görünümdeki sırası: ${positionIndex} / ${totalCount}" onmouseenter="showPosterHoverTooltip(this.dataset.posterUrl, event.clientX, event.clientY)" onmousemove="positionPosterHoverTooltip(event.clientX, event.clientY)" onmouseleave="hidePosterHoverTooltip()">${positionIndex} / ${totalCount}</div>`
-      : "";
+    const positionBadgeHtml = isSimpleViewMode
+      ? `<div class="card-position-badge simple-id-badge" title="Film ID: ${fid}">ID: ${fid}</div>`
+      : ((positionIndex !== null && totalCount !== null)
+        ? `<div class="card-position-badge" data-poster-url="${escapeHtml(posterUrl)}" title="Mevcut görünümdeki sırası: ${positionIndex} / ${totalCount}" onmouseenter="showPosterHoverTooltip(this.dataset.posterUrl, event.clientX, event.clientY)" onmousemove="positionPosterHoverTooltip(event.clientX, event.clientY)" onmouseleave="hidePosterHoverTooltip()">${positionIndex} / ${totalCount}</div>`
+        : "");
 
     const rawSeriesGroup = getSeriesGroupForMovie(fid);
     const seriesMembers = rawSeriesGroup ? (showHidden ? rawSeriesGroup.slice(1) : rawSeriesGroup.slice(1).filter(id => !hiddenMoviesState[id])) : null;
@@ -5914,7 +6087,12 @@ def main():
 
     const titleTooltip = isSimpleViewMode ? summaryDisplay : movie.film_name;
 
+    const verticalDomainHtml = domainText
+      ? `<span class="simple-vertical-domain" title="URL'leri yönetmek için domain adına tıklayın (${escapeHtml(domainText)})" onclick="openUrlPopup('${fid}')">${escapeHtml(domainText)}</span>`
+      : "";
+
     card.innerHTML = `
+      ${verticalDomainHtml}
       <div class="watchlist-group" title="İzleme Listeleri (1, 2, 3)">
         <input type="checkbox" class="watchlist-checkbox" ${c1} title="İzleme Listesi 1" onchange="updateWatchlist(1, '${fid}', this.checked)">
         <input type="checkbox" class="watchlist-checkbox" ${c2} title="İzleme Listesi 2" onchange="updateWatchlist(2, '${fid}', this.checked)">
@@ -5980,7 +6158,7 @@ def main():
       </div>
       <div class="card-details">
         ${domainContainerHtml}
-        <a class="movie-title" href="${escapeHtml(movie.web_scraper_start_url)}" target="_blank" title="${escapeHtml(titleTooltip)}" onclick="handleMovieTitleClick(event, '${fid}')">${escapeHtml(movie.film_name)}</a>
+        <a class="movie-title${(isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) ? ' same-movie-secondary-title' : ''}" href="${escapeHtml(movie.web_scraper_start_url)}" target="_blank" title="${escapeHtml(titleTooltip)}" onclick="handleMovieTitleClick(event, '${fid}')">${escapeHtml(movie.film_name)}</a>
         <div class="meta-info">
           <span>${imdbText}</span>
           <span>${durationText}</span>
@@ -6010,8 +6188,12 @@ def main():
     if (persistentHighlightedMovieId && String(persistentHighlightedMovieId) === fid) {
       tr.classList.add("highlight");
     }
-    if (isRelatedSideBySideMode && relatedSecondaryMovieIdsSet.has(fid)) {
+    if ((isRelatedSideBySideMode && relatedSecondaryMovieIdsSet.has(fid)) ||
+        (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid))) {
       tr.classList.add("related-secondary-row");
+    }
+    if (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) {
+      tr.classList.add("same-movie-secondary-row");
     }
     const isHidden = !!hiddenMoviesState[fid];
     if (isHidden) {
@@ -6422,6 +6604,12 @@ def main():
         relatedSecondaryMovieIdsSet = new Set();
       }
 
+      if (!activeRelationFilterSet && isSameMoviesSideBySideMode) {
+        filtered = arrangeSameMoviesSideBySide(filtered, sort1, sort2);
+      } else {
+        sameNameSecondaryMovieIdsSet = new Set();
+      }
+
       activeOrderedMovieIds = filtered.map(m => String(m.film_ID));
       renderPaginationBars(filtered.length);
 
@@ -6709,6 +6897,10 @@ def main():
     document.getElementById("sidebarConfirmGenreAddBtn").addEventListener("click", confirmSidebarGenreAdd);
 
     document.getElementById("toggleRelatedSideBySideBtn").addEventListener("click", toggleRelatedSideBySide);
+    const toggleSameBtn = document.getElementById("toggleSameMoviesSideBySideBtn");
+    if (toggleSameBtn) {
+      toggleSameBtn.addEventListener("click", toggleSameMoviesSideBySide);
+    }
     const viewModeSel = document.getElementById("viewModeSelect");
     if (viewModeSel) {
       viewModeSel.value = viewMode;

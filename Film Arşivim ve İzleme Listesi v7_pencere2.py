@@ -1,7 +1,7 @@
 #PENCERE 2
 
 # Her yedeklemede güncelleyin
-SURUM_NOTU = "Kırık domainlerin güncel domain'e gideceği değişiklikler (Domain butonu) e  "
+SURUM_NOTU = "Aynı filmler yanyana seçeneği eklendi"
 
 #kaydet ve 30 sn bekle
 import time

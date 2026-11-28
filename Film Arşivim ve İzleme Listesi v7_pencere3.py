@@ -1,3 +1,3 @@
 %cd /content
-%run ana_kod.py
+%run ana_kod_v4_4_5.py
 
