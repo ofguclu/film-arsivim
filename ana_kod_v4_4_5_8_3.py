@@ -21,7 +21,7 @@ def normalize_url(url):
 
 def main():
     print("=" * 65)
-    print("   ANA KOD.PY - PAGING & LAZY GROUPS v50 (ISTEK 1 & ISTEK 4)")
+    print("   ANA KOD.PY - PAGING & LAZY GROUPS v51 (HARIC TUTMA MODU)")
     print("=" * 65)
 
     existing_url_to_id = {}
@@ -165,7 +165,7 @@ def main():
   body { background-color: var(--bg-color); color: var(--text-color); font-family: Arial, sans-serif; margin: 0; padding: 20px; overflow-x: clip; transition: background-color 0.2s ease, padding-right 0.22s ease; }
   body:not(.simple-view):not(.multi-select-page-bg) { background-color: #383838; }
   body.multi-select-page-bg { background-color: #199e46; }
-  body.sidebar-open-filter { padding-right: 310px; }
+  body.sidebar-open-filter { padding-right: 440px; }
   body.sidebar-open-genre-add { padding-right: 700px; }
 
   input[type="number"] {
@@ -229,7 +229,8 @@ def main():
     position: fixed;
     top: 0;
     right: 0;
-    width: 290px;
+    width: 420px;
+    max-width: 96vw;
     height: 100vh;
     background: #161616;
     border-left: 1px solid #333;
@@ -272,16 +273,28 @@ def main():
     color: #fff;
     border-color: #dc2626;
   }
+  .sidebar-genre-filter-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .right-sidebar-panel.genre-add-mode .sidebar-genre-filter-body {
+    display: none;
+  }
   .sidebar-genre-listbox {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     background: #121212;
     border: 1px solid #3a3a3a;
     border-radius: 5px;
     padding: 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    align-content: start;
     box-sizing: border-box;
   }
   .sidebar-genre-item {
@@ -334,9 +347,7 @@ def main():
   .right-sidebar-panel.genre-add-mode .sidebar-genre-add-body {
     display: flex;
   }
-  .right-sidebar-panel.genre-add-mode #sidebarGenreListbox {
-    display: none;
-  }
+
   .sidebar-4col-checkbox-list {
     flex: 1;
     min-height: 0;
@@ -661,31 +672,27 @@ def main():
   .simple-vertical-domain {
     display: none;
   }
-body.simple-view .simple-vertical-domain {
+  body.simple-view .simple-vertical-domain {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     position: absolute;
-    left: 50%;
-    right: auto;
-    top: 30px;
-    transform: translateX(-50%);
+    left: -11px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
     z-index: 20;
-    background: rgba(16, 16, 16, 0.55);
-    color: #93c5fd;
-    border: 1px solid rgba(59, 130, 246, 0.45);
+    background: rgba(16, 16, 16, 0.94);
+    color: #60a5fa;
+    border: 1px solid #3b82f6;
     border-radius: 4px;
-    padding: 2px 7px;
-    height: 17px;
+    padding: 2px 8px;
+    height: 18px;
     line-height: 1;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: bold;
     white-space: nowrap;
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.75);
     user-select: none;
     text-decoration: underline;
   }
@@ -721,7 +728,6 @@ body.simple-view .simple-vertical-domain {
     border-color: #f5c518;
     background: rgba(20, 20, 20, 0.95);
   }
-
 
   .summary-hover-tooltip {
     position: fixed;
@@ -829,7 +835,7 @@ body.simple-view .simple-vertical-domain {
   }
   table.archive-data-table tbody tr.same-movie-secondary-row .tbl-title-link,
   table.archive-data-table tbody tr .tbl-title-link.same-movie-secondary-title {
-    color: #93c5fd !important;
+    color: #00f5ff !important;
   }
   table.archive-data-table tbody tr.same-movie-secondary-row .tbl-title-link:hover,
   table.archive-data-table tbody tr .tbl-title-link.same-movie-secondary-title:hover {
@@ -1495,11 +1501,11 @@ body.simple-view .simple-vertical-domain {
 
   .movie-title { color: #fff; text-decoration: none; font-weight: bold; font-size: 13px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; height: 34px; }
   .movie-title:hover { color: var(--accent-color); }
-  .movie-title.same-movie-secondary-title { color: #fff !important; }
-  .movie-title.same-movie-secondary-title:hover { color: var(--accent-color) !important; }
+  .movie-title.same-movie-secondary-title { color: #00f5ff !important; }
+  .movie-title.same-movie-secondary-title:hover { color: #ffffff !important; }
   .movie-card.same-movie-secondary-card {
-    outline: 4px solid #00ffff;
-    box-shadow: 0 0 18px rgba(0, 255, 255, 0.85);
+    outline: 4px solid #00f5ff;
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.9);
     z-index: 22;
   }
   .meta-info { color: #f5c518; font-weight: bold; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
@@ -1881,7 +1887,6 @@ body.simple-view .simple-vertical-domain {
       <span>☑️ Çoklu Seçim</span>
     </label>
 
-
     <div class="last-id-container">
       <span>Son ID:</span>
       <input type="number" id="lastIdInput" min="1" placeholder="ID">
@@ -1934,7 +1939,14 @@ body.simple-view .simple-vertical-domain {
     <span id="sidebarPanelTitle">🏷️ Türlere Göre Filtrele</span>
     <button type="button" id="closeFilmSearchSidebarBtn" class="right-sidebar-close-btn" title="Paneli Kapat">✕</button>
   </div>
-  <div id="sidebarGenreListbox" class="sidebar-genre-listbox"></div>
+  <div id="sidebarGenreFilterBody" class="sidebar-genre-filter-body">
+    <input type="text" class="multi-select-search" id="sidebarFilterGenreSearch" placeholder="Tür ara...">
+    <div class="multi-select-actions">
+      <button type="button" class="multi-select-action-btn" id="sidebarFilterSelectAllBtn">Tümünü Seç</button>
+      <button type="button" class="multi-select-action-btn" id="sidebarFilterClearAllBtn">Temizle</button>
+    </div>
+    <div id="sidebarGenreListbox" class="sidebar-genre-listbox"></div>
+  </div>
 
   <div id="sidebarGenreAddBody" class="sidebar-genre-add-body">
     <div style="display:flex; gap:6px; align-items:center;">
@@ -2214,6 +2226,10 @@ body.simple-view .simple-vertical-domain {
   let genreGroupsNamesState = {};
 
   let sidebarSelectedGenreKeys = new Set();
+  let sidebarExcludedGenreKeys = new Set();
+  let isSidebarExcludeMode = false;
+  let isSidebarFilterOrMode = false;
+  let lastVisibleSidebarFilterKeys = [];
   let sidebarMode = null;
   let sidebarTargetMovieId = null;
   let sidebarGenreTempCreatedKeys = [];
@@ -2881,6 +2897,9 @@ body.simple-view .simple-vertical-domain {
 
     if (sidebarMode === "filter" && mode !== "filter") {
       sidebarSelectedGenreKeys.clear();
+      sidebarExcludedGenreKeys.clear();
+      isSidebarExcludeMode = false;
+      isSidebarFilterOrMode = false;
     }
 
     sidebarMode = mode;
@@ -2901,6 +2920,8 @@ body.simple-view .simple-vertical-domain {
       document.body.classList.add("sidebar-open-filter");
       if (filterBtn) filterBtn.classList.add("is-open");
       if (titleEl) titleEl.innerText = "🏷️ Türlere Göre Filtrele";
+      const filterSearchEl = document.getElementById("sidebarFilterGenreSearch");
+      if (filterSearchEl) filterSearchEl.value = "";
       renderMovies(false);
     } else if (mode === "genre_add") {
       if (panel) panel.classList.add("open", "genre-add-mode");
@@ -3195,9 +3216,12 @@ body.simple-view .simple-vertical-domain {
 
     const existingKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
     sidebarSelectedGenreKeys = new Set(Array.from(sidebarSelectedGenreKeys).filter(k => existingKeys.has(k)));
+    sidebarExcludedGenreKeys = new Set(Array.from(sidebarExcludedGenreKeys).filter(k => existingKeys.has(k)));
 
     const coOccurringGenreKeys = new Set();
-    (candidateMovies || []).forEach(movie => {
+    const sourceMoviesForGenres = (isSidebarFilterOrMode || isSidebarExcludeMode) ? allMovies : (candidateMovies || []);
+    sourceMoviesForGenres.forEach(movie => {
+      if ((isSidebarFilterOrMode || isSidebarExcludeMode) && hiddenMoviesState[String(movie.film_ID)] && !showHidden) return;
       const mGenres = getGenreGroupsForMovie(movie.film_ID);
       mGenres.forEach(g => {
         if (Array.isArray(g) && g.length >= 2) {
@@ -3211,6 +3235,7 @@ body.simple-view .simple-vertical-domain {
 
     const visibleGenreKeySet = new Set(coOccurringGenreKeys);
     sidebarSelectedGenreKeys.forEach(k => visibleGenreKeySet.add(k));
+    sidebarExcludedGenreKeys.forEach(k => visibleGenreKeySet.add(k));
 
     const items = [];
     genreMoviesGroupsState.forEach(g => {
@@ -3218,7 +3243,7 @@ body.simple-view .simple-vertical-domain {
       const gKey = g[0];
       if (!visibleGenreKeySet.has(gKey)) return;
       const visibleMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-      if (visibleMembers.length < 1 && !sidebarSelectedGenreKeys.has(gKey)) return;
+      if (visibleMembers.length < 1 && !sidebarSelectedGenreKeys.has(gKey) && !sidebarExcludedGenreKeys.has(gKey)) return;
 
       items.push({
         groupKey: gKey,
@@ -3228,15 +3253,25 @@ body.simple-view .simple-vertical-domain {
 
     items.sort((a, b) => a.name.localeCompare(b.name, "tr"));
 
+    const filterQuery = (document.getElementById("sidebarFilterGenreSearch")?.value || "").toLowerCase().trim();
+    const displayedItems = filterQuery
+      ? items.filter(item => item.name.toLowerCase().includes(filterQuery))
+      : items;
+
+    lastVisibleSidebarFilterKeys = displayedItems.map(item => item.groupKey);
+
     listbox.innerHTML = "";
-    if (items.length === 0) {
-      listbox.innerHTML = `<div style="color:#888; padding:10px; font-size:11px; font-style:italic;">Gösterilecek tür bulunamadı</div>`;
+    if (displayedItems.length === 0) {
+      listbox.innerHTML = `<div style="grid-column:1/-1; color:#888; padding:10px; font-size:11px; font-style:italic;">Gösterilecek tür bulunamadı</div>`;
       return;
     }
 
     const frag = document.createDocumentFragment();
-    items.forEach(item => {
-      const isChecked = sidebarSelectedGenreKeys.has(item.groupKey);
+    displayedItems.forEach(item => {
+      const isChecked = isSidebarExcludeMode
+        ? !sidebarExcludedGenreKeys.has(item.groupKey)
+        : sidebarSelectedGenreKeys.has(item.groupKey);
+
       const row = document.createElement("div");
       row.className = "sidebar-genre-item" + (isChecked ? " checked-row" : "");
       row.dataset.groupKey = item.groupKey;
@@ -3245,24 +3280,33 @@ body.simple-view .simple-vertical-domain {
       cb.type = "checkbox";
       cb.checked = isChecked;
 
-      const toggleSelection = () => {
-        if (cb.checked) {
-          sidebarSelectedGenreKeys.add(item.groupKey);
+      const toggleSelection = (nextChecked) => {
+        if (isSidebarExcludeMode) {
+          if (nextChecked) {
+            sidebarExcludedGenreKeys.delete(item.groupKey);
+          } else {
+            sidebarExcludedGenreKeys.add(item.groupKey);
+          }
         } else {
-          sidebarSelectedGenreKeys.delete(item.groupKey);
+          if (nextChecked) {
+            sidebarSelectedGenreKeys.add(item.groupKey);
+          } else {
+            sidebarSelectedGenreKeys.delete(item.groupKey);
+          }
         }
-        renderMovies(false);
+        renderMovies(false, true);
       };
 
       cb.addEventListener("change", (e) => {
         e.stopPropagation();
-        toggleSelection();
+        toggleSelection(cb.checked);
       });
 
       row.addEventListener("click", (e) => {
         if (e.target !== cb) {
-          cb.checked = !cb.checked;
-          toggleSelection();
+          const nextVal = !cb.checked;
+          cb.checked = nextVal;
+          toggleSelection(nextVal);
         }
       });
 
@@ -5094,6 +5138,9 @@ body.simple-view .simple-vertical-domain {
 
         rebuildMyScoreSteps(false);
         sidebarSelectedGenreKeys.clear();
+        sidebarExcludedGenreKeys.clear();
+        isSidebarExcludeMode = false;
+        isSidebarFilterOrMode = false;
         currentPage = 1;
         activeRelationFilterSet = null;
         updateRelationBanner();
@@ -5604,38 +5651,44 @@ body.simple-view .simple-vertical-domain {
         watchlist3State[movieId] = isChecked;
         localStorage.setItem("watchlist_ids3", JSON.stringify(watchlist3State));
       }
-      saveStateToStorage();
-
-      const currentSelection = document.getElementById("watchlistDropdown").value;
-      if (currentSelection !== "all") {
+      if (document.getElementById("watchlistDropdown").value !== "all") {
         renderMoviesPreservingScroll();
       }
     } catch (e) {}
   }
 
-  function getFormattedTodayDate() {
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, "0");
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const yyyy = now.getFullYear();
-    return `${dd}.${mm}.${yyyy}`;
+  function formatWatchedDate(timestamp) {
+    if (!timestamp) return "";
+    const d = new Date(timestamp);
+    if (isNaN(d.getTime())) return "";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
   function updateWatched(movieId, isChecked) {
     try {
       const fid = String(movieId);
       watchedState[fid] = isChecked;
-      localStorage.setItem("watched_ids", JSON.stringify(watchedState));
-
       if (isChecked) {
-        watchedDatesState[fid] = getFormattedTodayDate();
+        watchedDatesState[fid] = Date.now();
       } else {
         delete watchedDatesState[fid];
       }
+      localStorage.setItem("watched_ids", JSON.stringify(watchedState));
       localStorage.setItem("watched_dates", JSON.stringify(watchedDatesState));
-
-      saveStateToStorage();
-      renderMoviesPreservingScroll();
+      const badgeEl = document.querySelector(`[data-watched-date-id="${fid}"]`);
+      if (badgeEl) {
+        if (isChecked) {
+          badgeEl.textContent = formatWatchedDate(watchedDatesState[fid]);
+          badgeEl.style.display = "inline-block";
+        } else {
+          badgeEl.textContent = "";
+          badgeEl.style.display = "none";
+        }
+      }
+      if (document.getElementById("watchlistDropdown").value === "watched") {
+        renderMoviesPreservingScroll();
+      }
     } catch (e) {}
   }
 
@@ -5643,10 +5696,7 @@ body.simple-view .simple-vertical-domain {
     try {
       gloriousState[movieId] = isChecked;
       localStorage.setItem("glorious_movie_ids", JSON.stringify(gloriousState));
-      saveStateToStorage();
-
-      const currentSelection = document.getElementById("watchlistDropdown").value;
-      if (currentSelection === "glorious") {
+      if (document.getElementById("watchlistDropdown").value === "glorious") {
         renderMoviesPreservingScroll();
       }
     } catch (e) {}
@@ -5654,1594 +5704,1481 @@ body.simple-view .simple-vertical-domain {
 
   function updateMyScore(movieId, scoreVal) {
     try {
-      if (scoreVal === "" || isNaN(scoreVal)) {
-        delete myScoreState[movieId];
+      const fid = String(movieId);
+      const trimmed = String(scoreVal).trim();
+      if (trimmed === "") {
+        delete myScoreState[fid];
       } else {
-        myScoreState[movieId] = parseFloat(scoreVal);
+        myScoreState[fid] = trimmed;
       }
       localStorage.setItem("myscore_ids", JSON.stringify(myScoreState));
       rebuildMyScoreSteps(true);
-      saveStateToStorage();
-      renderMoviesPreservingScroll();
+      if (document.getElementById("watchlistDropdown").value === "no_my_score") {
+        renderMoviesPreservingScroll();
+      }
     } catch (e) {}
   }
 
-  function toggleHiddenMovie(movieId) {
+  function toggleHideMovie(movieId) {
     try {
       const fid = String(movieId);
-      if (hiddenMoviesState[fid]) {
-        delete hiddenMoviesState[fid];
-      } else {
+      const nextHidden = !hiddenMoviesState[fid];
+      if (nextHidden) {
         hiddenMoviesState[fid] = true;
+      } else {
+        delete hiddenMoviesState[fid];
       }
       localStorage.setItem("hidden_movie_ids", JSON.stringify(hiddenMoviesState));
-      updateRelationBanner();
-      renderMoviesPreservingScroll();
       renderRecentDropdown();
+      renderMoviesPreservingScroll();
     } catch (e) {}
   }
 
-  function resetSliderRangesToFull() {
-    configureDiscreteRangeSlider(document.getElementById("minYearRange"), document.getElementById("maxYearRange"), yearStepValues);
-    updateYearSliderLabel();
-    configureDiscreteRangeSlider(document.getElementById("minDurationRange"), document.getElementById("maxDurationRange"), durationStepValues);
-    updateDurationSliderLabel();
-    configureDiscreteRangeSlider(document.getElementById("minImdbRange"), document.getElementById("maxImdbRange"), imdbStepValues);
-    updateImdbSliderLabel();
-    configureDiscreteRangeSlider(document.getElementById("minMyScoreRange"), document.getElementById("maxMyScoreRange"), myScoreStepValues);
-    updateMyScoreSliderLabel();
+  function resetAllFilters() {
+    currentPage = 1;
+    document.getElementById("searchInput").value = "";
+    setSelectedDomains([]);
+    setSelectedCountries([]);
+
+    configureDiscreteRangeSlider(
+      document.getElementById("minYearRange"),
+      document.getElementById("maxYearRange"),
+      yearStepValues
+    );
+    configureDiscreteRangeSlider(
+      document.getElementById("minDurationRange"),
+      document.getElementById("maxDurationRange"),
+      durationStepValues
+    );
+    configureDiscreteRangeSlider(
+      document.getElementById("minImdbRange"),
+      document.getElementById("maxImdbRange"),
+      imdbStepValues
+    );
+    configureDiscreteRangeSlider(
+      document.getElementById("minMyScoreRange"),
+      document.getElementById("maxMyScoreRange"),
+      myScoreStepValues
+    );
+
+    document.getElementById("watchlistDropdown").value = "all";
+    document.getElementById("linkedGroupsSortSelect").value = "default";
+    document.getElementById("showHiddenCheckbox").checked = false;
+    activeRelationFilterSet = null;
+    sidebarSelectedGenreKeys.clear();
+    sidebarExcludedGenreKeys.clear();
+    isSidebarExcludeMode = false;
+    isSidebarFilterOrMode = false;
+    updateRelationBanner();
+    renderRecentDropdown();
+    saveStateToStorage();
+    renderMovies(false);
   }
 
-  function executeGoToId() {
-    const manualId = document.getElementById("lastIdInput").value.trim();
-    if (manualId && !isNaN(manualId)) {
-      document.getElementById("searchInput").value = "";
-      setSelectedDomains([]);
-      setSelectedCountries([]);
-      resetSliderRangesToFull();
+  function getGroupColor(groupKey) {
+    const palette = [
+      "rgba(239, 68, 68, 0.85)",
+      "rgba(249, 115, 22, 0.85)",
+      "rgba(217, 119, 6, 0.85)",
+      "rgba(101, 163, 13, 0.85)",
+      "rgba(5, 150, 105, 0.85)",
+      "rgba(13, 148, 136, 0.85)",
+      "rgba(2, 132, 199, 0.85)",
+      "rgba(37, 99, 235, 0.85)",
+      "rgba(79, 70, 229, 0.85)",
+      "rgba(124, 58, 237, 0.85)",
+      "rgba(147, 51, 234, 0.85)",
+      "rgba(192, 38, 211, 0.85)",
+      "rgba(219, 39, 119, 0.85)",
+      "rgba(225, 29, 72, 0.85)"
+    ];
 
-      sidebarSelectedGenreKeys.clear();
-      document.getElementById("watchlistDropdown").value = "all";
-      document.getElementById("showHiddenCheckbox").checked = false;
+    let hash = 0;
+    const str = String(groupKey || "");
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const idx = Math.abs(hash) % palette.length;
+    return palette[idx];
+  }
 
-      activeRelationFilterSet = null;
-      updateRelationBanner();
+  function compareByCriteria(a, b, sortCriteria) {
+    if (sortCriteria === "imdb_desc") {
+      return getMovieImdbValue(b) - getMovieImdbValue(a);
+    } else if (sortCriteria === "imdb_asc") {
+      return getMovieImdbValue(a) - getMovieImdbValue(b);
+    } else if (sortCriteria === "year_desc") {
+      return getMovieYearValue(b) - getMovieYearValue(a);
+    } else if (sortCriteria === "year_asc") {
+      return getMovieYearValue(a) - getMovieYearValue(b);
+    } else if (sortCriteria === "title_asc") {
+      return (a.film_name || "").localeCompare(b.film_name || "", "tr");
+    } else if (sortCriteria === "title_desc") {
+      return (b.film_name || "").localeCompare(a.film_name || "", "tr");
+    }
+    return 0;
+  }
 
-      try {
-        localStorage.setItem("last_clicked_movie_id", manualId);
-        saveStateToStorage();
-      } catch (e) {}
+  function sortMoviesArray(list, sort1, sort2) {
+    if (sort1 === "default" && sort2 === "default") return list;
+    return list.sort((a, b) => {
+      let res = 0;
+      if (sort1 !== "default") {
+        res = compareByCriteria(a, b, sort1);
+      }
+      if (res === 0 && sort2 !== "default") {
+        res = compareByCriteria(a, b, sort2);
+      }
+      return res;
+    });
+  }
 
-      renderMovies(false, true);
+  function buildRelatedSideBySideList(orderedMovies, sort1, sort2) {
+    if (!isRelatedSideBySideMode || !Array.isArray(orderedMovies) || orderedMovies.length <= 1) {
+      return orderedMovies;
+    }
 
-      const idxInList = activeOrderedMovieIds.indexOf(String(manualId));
-      if (idxInList !== -1) {
-        const targetPage = Math.floor(idxInList / pageSize) + 1;
-        if (targetPage !== currentPage) {
-          currentPage = targetPage;
-          renderMovies(false, true);
+    const byIdMap = new Map();
+    orderedMovies.forEach(m => {
+      byIdMap.set(String(m.film_ID), m);
+    });
+
+    const clusterOfMovie = new Map();
+    const clusters = [];
+
+    orderedMovies.forEach(m => {
+      const fid = String(m.film_ID);
+      if (clusterOfMovie.has(fid)) return;
+
+      const rawRelatedIds = getTransitiveRelatedMovieIds(fid);
+      const presentRelatedIds = rawRelatedIds.filter(rid => byIdMap.has(String(rid)));
+
+      if (presentRelatedIds.length > 1) {
+        const clusterMembers = presentRelatedIds.map(rid => byIdMap.get(String(rid)));
+        sortMoviesArray(clusterMembers, sort1, sort2);
+        const cIdx = clusters.length;
+        clusters.push(clusterMembers);
+        clusterMembers.forEach(cm => {
+          clusterOfMovie.set(String(cm.film_ID), cIdx);
+        });
+      }
+    });
+
+    const emittedClusters = new Set();
+    const result = [];
+
+    orderedMovies.forEach(m => {
+      const fid = String(m.film_ID);
+      if (clusterOfMovie.has(fid)) {
+        const cIdx = clusterOfMovie.get(fid);
+        if (!emittedClusters.has(cIdx)) {
+          emittedClusters.add(cIdx);
+          result.push(...clusters[cIdx]);
         }
+      } else {
+        result.push(m);
       }
+    });
 
-      if (sidebarMode === "genre_add") {
-        loadMovieGenresIntoSidebar();
-      }
-
-      requestAnimationFrame(() => {
-        scrollToMovie(manualId, true);
-      });
-    }
+    return result;
   }
 
-  function compareByCriteria(a, b, sortVal) {
-    if (sortVal === "imdb_desc") return getMovieImdbValue(b) - getMovieImdbValue(a);
-    if (sortVal === "imdb_asc") return getMovieImdbValue(a) - getMovieImdbValue(b);
-    if (sortVal === "year_desc") return getMovieYearValue(b) - getMovieYearValue(a);
-    if (sortVal === "year_asc") return getMovieYearValue(a) - getMovieYearValue(b);
-    if (sortVal === "title_asc") return (a.film_name || "").localeCompare(b.film_name || "");
-    if (sortVal === "title_desc") return (b.film_name || "").localeCompare(a.film_name || "");
-    return 0;
-  }
-
-  function compareMoviesByCurrentSort(a, b, sort1, sort2) {
-    if (sort1 !== "default") {
-      const res1 = compareByCriteria(a, b, sort1);
-      if (res1 !== 0) return res1;
-    }
-    if (sort2 !== "default") {
-      const res2 = compareByCriteria(a, b, sort2);
-      if (res2 !== 0) return res2;
-    }
-    return 0;
-  }
-
-  let relatedSecondaryMovieIdsSet = new Set();
   let isSameMoviesSideBySideMode = false;
-  let sameNameSecondaryMovieIdsSet = new Set();
 
-  const TITLE_NOISE_WORDS = new Set([
-    "izle", "full", "hd", "film", "filmi", "turkce", "türkçe", "dublaj",
-    "altyazi", "altyazili", "altyazılı", "1080p", "720p", "4k", "tek",
-    "parca", "parça", "part", "bolum", "bölüm", "ozel", "özel", "sansursuz",
-    "sansürsüz", "yerli", "yabanci", "yabancı", "sinema", "cekim", "çekim",
-    "the", "a", "an", "of", "and", "in", "on", "at", "to", "for", "with", "by", "ve", "ile", "bir"
+  const SAME_MOVIE_STOPWORDS = new Set([
+    "the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "with", "from", "by", "as",
+    "is", "are", "was", "were", "be", "been", "being", "it", "its", "this", "that", "these", "those",
+    "ve", "ile", "bir", "bu", "su", "o", "da", "de", "ta", "te", "icin", "için", "olan", "olarak",
+    "part", "chapter", "vol", "volume", "bolum", "bölüm", "kisim", "kısım",
+    "film", "filmi", "movie", "series", "dizi", "dizisi", "show", "episode",
+    "turkce", "türkçe", "dublaj", "altyazi", "altyazı", "izle", "full", "hd", "1080p", "720p", "4k", "webrip", "bluray",
+    "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii",
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
   ]);
 
-  function normalizeTitleForSimilarity(rawTitle) {
-    if (!rawTitle) return { cleanStr: "", tokens: [] };
-    let s = String(rawTitle)
-      .toLocaleLowerCase("tr-TR")
-      .replace(/['’"“”`´.,:;!?()\[\]{}\-–—_/\\|+*~^#%&$@=<>]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const rawTokens = s.split(" ").filter(Boolean);
-    const filteredTokens = rawTokens.filter(tok => {
-      if (TITLE_NOISE_WORDS.has(tok)) return false;
-      if (/^(19|20)\d{2}$/.test(tok)) return false;
-      if (tok.length <= 1) return false;
+  function normalizeTitleForSameMovieMatch(rawTitle) {
+    if (!rawTitle || typeof rawTitle !== "string") return "";
+    let s = rawTitle.toLowerCase();
+    s = s.replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c");
+    if (s.normalize) {
+      s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    s = s.replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ");
+    s = s.replace(/[:\-–—_.,!?;'"’‘“”/\\|+*&^%$#@~`()\[\]{}]+/g, " ");
+    const tokens = s.split(/\s+/).map(t => t.trim()).filter(t => {
+      if (!t || t.length < 2) return false;
+      if (SAME_MOVIE_STOPWORDS.has(t)) return false;
+      if (/^\d+$/.test(t)) return false;
       return true;
     });
-
-    const finalTokens = filteredTokens.length > 0 ? filteredTokens : rawTokens;
-    return {
-      cleanStr: finalTokens.join(" "),
-      tokens: finalTokens
-    };
+    return tokens.join(" ");
   }
 
-  function areTitlesSameMovie(infoA, infoB) {
-    if (!infoA.cleanStr || !infoB.cleanStr) return false;
-    if (infoA.cleanStr === infoB.cleanStr) return true;
+  function extractTitleTokens(normTitle) {
+    if (!normTitle) return [];
+    return normTitle.split(/\s+/).filter(Boolean);
+  }
 
-    const setA = new Set(infoA.tokens);
-    const setB = new Set(infoB.tokens);
-    if (setA.size === 0 || setB.size === 0) return false;
+  function isSameMovieTitleMatch(normA, tokensA, normB, tokensB) {
+    if (!normA || !normB || tokensA.length === 0 || tokensB.length === 0) return false;
+    if (normA === normB) return true;
 
-    if (setA.size === 1 || setB.size === 1) {
-      return infoA.cleanStr === infoB.cleanStr;
+    const shorter = tokensA.length <= tokensB.length ? tokensA : tokensB;
+    const longer = tokensA.length <= tokensB.length ? tokensB : tokensA;
+    const shorterStr = shorter.join(" ");
+    const longerStr = longer.join(" ");
+
+    if (shorter.length >= 2) {
+      if ((" " + longerStr + " ").includes(" " + shorterStr + " ")) {
+        return true;
+      }
+      const setB = new Set(tokensB);
+      let overlap = 0;
+      tokensA.forEach(tk => { if (setB.has(tk)) overlap++; });
+      const minLen = Math.min(tokensA.length, tokensB.length);
+      if (overlap >= minLen && minLen >= 2) return true;
+      if (overlap >= 2 && overlap / Math.max(tokensA.length, tokensB.length) >= 0.65) return true;
+    } else if (shorter.length === 1 && shorter[0].length >= 5) {
+      if (longer.includes(shorter[0])) {
+        return true;
+      }
     }
-
-    let intersection = 0;
-    setA.forEach(t => {
-      if (setB.has(t)) intersection++;
-    });
-
-    const minSize = Math.min(setA.size, setB.size);
-    const unionSize = setA.size + setB.size - intersection;
-    const jaccard = intersection / unionSize;
-    const overlapCoeff = intersection / minSize;
-
-    // En az 2 ayırt edici kelime ortak olmalı ve oran yüksek olmalı
-    if (intersection >= 2 && overlapCoeff >= 0.80 && jaccard >= 0.50) return true;
-    if (intersection >= 3 && jaccard >= 0.65) return true;
-
     return false;
   }
 
-  function arrangeSameMoviesSideBySide(movieList, sort1, sort2) {
-    sameNameSecondaryMovieIdsSet = new Set();
-    if (!Array.isArray(movieList) || movieList.length <= 1) {
-      return movieList;
+  function buildSameMoviesSideBySideList(orderedMovies) {
+    if (!isSameMoviesSideBySideMode || !Array.isArray(orderedMovies) || orderedMovies.length <= 1) {
+      return { movies: orderedMovies, secondaryIds: new Set() };
     }
 
-    const n = movieList.length;
-    const normInfos = movieList.map(m => normalizeTitleForSimilarity(m.film_name));
+    const n = orderedMovies.length;
+    const normTitles = new Array(n);
+    const tokenLists = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const nt = normalizeTitleForSameMovieMatch(orderedMovies[i].film_name || "");
+      normTitles[i] = nt;
+      tokenLists[i] = extractTitleTokens(nt);
+    }
+
+    const adj = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) {
+      if (!normTitles[i]) continue;
+      for (let j = i + 1; j < n; j++) {
+        if (!normTitles[j]) continue;
+        if (isSameMovieTitleMatch(normTitles[i], tokenLists[i], normTitles[j], tokenLists[j])) {
+          adj[i].push(j);
+          adj[j].push(i);
+        }
+      }
+    }
+
     const visited = new Array(n).fill(false);
     const result = [];
+    const secondaryIds = new Set();
 
-    // Geçişli zincirleme yerine yalnızca merkez filmle doğrudan eşleşenleri grupla
     for (let i = 0; i < n; i++) {
       if (visited[i]) continue;
+      const comp = [];
+      const queue = [i];
       visited[i] = true;
-      const cluster = [movieList[i]];
-
-      for (let j = i + 1; j < n; j++) {
-        if (visited[j]) continue;
-        if (areTitlesSameMovie(normInfos[i], normInfos[j])) {
-          visited[j] = true;
-          cluster.push(movieList[j]);
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        comp.push(curr);
+        for (const nxt of adj[curr]) {
+          if (!visited[nxt]) {
+            visited[nxt] = true;
+            queue.push(nxt);
+          }
         }
       }
-
-      if (cluster.length > 1) {
-        if (sort1 !== "default" || sort2 !== "default") {
-          cluster.sort((a, b) => compareMoviesByCurrentSort(a, b, sort1, sort2));
-        }
-        for (let k = 1; k < cluster.length; k++) {
-          sameNameSecondaryMovieIdsSet.add(String(cluster[k].film_ID));
+      comp.sort((a, b) => a - b);
+      for (let k = 0; k < comp.length; k++) {
+        const movieObj = orderedMovies[comp[k]];
+        result.push(movieObj);
+        if (k > 0) {
+          secondaryIds.add(String(movieObj.film_ID));
         }
       }
-
-      cluster.forEach(cm => result.push(cm));
     }
 
-    return result;
+    return { movies: result, secondaryIds };
   }
 
-  function arrangeMoviesWithRelationsSideBySide(movieList, showHidden, sort1, sort2) {
-    relatedSecondaryMovieIdsSet = new Set();
-    if (!Array.isArray(movieList) || movieList.length <= 1) {
-      return movieList;
-    }
+  function getGroupStats(groupArray, showHidden) {
+    const memberIds = groupArray.slice(1);
+    const visibleIds = showHidden ? memberIds : memberIds.filter(id => !hiddenMoviesState[id]);
+    const validMovies = visibleIds
+      .map(id => allMovies.find(m => String(m.film_ID) === String(id)))
+      .filter(Boolean);
 
-    const movieMap = new Map();
-    movieList.forEach(m => movieMap.set(String(m.film_ID), m));
+    const gKey = groupArray[0];
+    let name = "";
+    if (gKey && gKey.startsWith("s_")) name = getSeriesGroupName(groupArray);
+    else if (gKey && gKey.startsWith("r_")) name = getRemakeGroupName(groupArray);
+    else if (gKey && gKey.startsWith("g_")) name = getGenreGroupName(groupArray);
+    else name = `Grup (${visibleIds.join(", ")})`;
 
-    const parent = new Map();
-    movieList.forEach(m => {
-      const fid = String(m.film_ID);
-      parent.set(fid, fid);
-    });
-
-    function findRoot(x) {
-      let r = parent.get(x);
-      if (r !== x) {
-        r = findRoot(r);
-        parent.set(x, r);
-      }
-      return r;
-    }
-
-    function unionIds(a, b) {
-      const ra = findRoot(a);
-      const rb = findRoot(b);
-      if (ra !== rb) {
-        parent.set(rb, ra);
-      }
-    }
-
-    const relGroups = [...seriesMoviesGroupsState, ...remakeMoviesGroupsState];
-    relGroups.forEach(group => {
-      if (!Array.isArray(group) || group.length < 2) return;
-      const visibleMembers = group.slice(1)
-        .map(String)
-        .filter(id => movieMap.has(id) && (showHidden || !hiddenMoviesState[id]));
-      for (let i = 1; i < visibleMembers.length; i++) {
-        unionIds(visibleMembers[0], visibleMembers[i]);
-      }
-    });
-
-    const clusterBuckets = new Map();
-    movieList.forEach(m => {
-      const fid = String(m.film_ID);
-      const root = findRoot(fid);
-      if (!clusterBuckets.has(root)) {
-        clusterBuckets.set(root, []);
-      }
-      clusterBuckets.get(root).push(m);
-    });
-
-    const result = [];
-    const emittedRoots = new Set();
-
-    movieList.forEach(m => {
-      const fid = String(m.film_ID);
-      const root = findRoot(fid);
-      if (emittedRoots.has(root)) return;
-      emittedRoots.add(root);
-
-      const clusterMovies = clusterBuckets.get(root) || [m];
-      if (clusterMovies.length > 1) {
-        clusterMovies.sort((x, y) => compareMoviesByCurrentSort(x, y, sort1, sort2));
-        for (let i = 1; i < clusterMovies.length; i++) {
-          relatedSecondaryMovieIdsSet.add(String(clusterMovies[i].film_ID));
-        }
-      }
-      clusterMovies.forEach(cm => result.push(cm));
-    });
-
-    return result;
+    return {
+      groupKey: gKey,
+      name: name,
+      count: validMovies.length,
+      movies: validMovies
+    };
   }
 
-  function buildAddMovieToGenreCard(genreKey) {
-    const card = document.createElement("div");
-    card.className = "add-movie-to-genre-card";
-    card.title = "Bu türe toplu olarak film ekle";
-    card.innerHTML = `
-      <div class="add-movie-plus-circle">+</div>
-      <div class="add-movie-label">Film Ekle</div>
-    `;
-    card.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openBulkAddMoviesToGenrePopup(genreKey);
+  function filterMoviesList() {
+    const searchVal = document.getElementById("searchInput").value.toLowerCase().trim();
+    const searchTerms = searchVal ? searchVal.split("||").map(t => t.trim()).filter(Boolean) : [];
+
+    const selectedDomainsArr = Array.from(selectedDomainsSet);
+    const yrBounds = getRangeBoundsFromDiscreteSlider(
+      document.getElementById("minYearRange"),
+      document.getElementById("maxYearRange"),
+      yearStepValues
+    );
+    const selectedCountriesArr = Array.from(selectedCountriesSet);
+    const durBounds = getRangeBoundsFromDiscreteSlider(
+      document.getElementById("minDurationRange"),
+      document.getElementById("maxDurationRange"),
+      durationStepValues
+    );
+    const imdbBounds = getRangeBoundsFromDiscreteSlider(
+      document.getElementById("minImdbRange"),
+      document.getElementById("maxImdbRange"),
+      imdbStepValues
+    );
+    const myScBounds = getRangeBoundsFromDiscreteSlider(
+      document.getElementById("minMyScoreRange"),
+      document.getElementById("maxMyScoreRange"),
+      myScoreStepValues
+    );
+
+    const watchlistSelection = document.getElementById("watchlistDropdown").value;
+    const showHidden = document.getElementById("showHiddenCheckbox").checked;
+
+    const baseFiltered = allMovies.filter(movie => {
+      const fid = String(movie.film_ID);
+
+      if (hiddenMoviesState[fid] && !showHidden) {
+        return false;
+      }
+
+      if (activeRelationFilterSet && !activeRelationFilterSet.set.has(fid)) {
+        return false;
+      }
+
+      if (selectedDomainsArr.length > 0 && !selectedDomainsArr.includes(getDomain(movie.web_scraper_start_url))) {
+        return false;
+      }
+
+      const y = getMovieYearValue(movie);
+      if (!yrBounds.isFullRange && (y < yrBounds.lowVal || y > yrBounds.highVal)) {
+        return false;
+      }
+
+      const dur = getMovieDurationValue(movie);
+      if (!durBounds.isFullRange && (dur < durBounds.lowVal || dur > durBounds.highVal)) {
+        return false;
+      }
+
+      const sc = getMovieImdbValue(movie);
+      if (!imdbBounds.isFullRange && (sc < imdbBounds.lowVal || sc > imdbBounds.highVal)) {
+        return false;
+      }
+
+      const mySc = getMovieMyScoreValue(fid);
+      if (!myScBounds.isFullRange && (mySc < myScBounds.lowVal || mySc > myScBounds.highVal)) {
+        return false;
+      }
+
+      if (selectedCountriesArr.length > 0) {
+        const movieCountries = movie.country ? movie.country.split(',').map(c => c.trim()) : [];
+        const hasCountry = selectedCountriesArr.some(c => movieCountries.includes(c));
+        if (!hasCountry) return false;
+      }
+
+      if (watchlistSelection === "list1" && !watchlist1State[fid]) return false;
+      if (watchlistSelection === "list2" && !watchlist2State[fid]) return false;
+      if (watchlistSelection === "list3" && !watchlist3State[fid]) return false;
+      if (watchlistSelection === "watched" && !watchedState[fid]) return false;
+      if (watchlistSelection === "glorious" && !gloriousState[fid]) return false;
+
+      if (watchlistSelection === "linked_only") {
+        const g = getSeriesGroupForMovie(fid);
+        if (!g) return false;
+        const visMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+        if (visMembers.length < 1) return false;
+      }
+
+      if (watchlistSelection === "remake_only") {
+        const g = getRemakeGroupForMovie(fid);
+        if (!g) return false;
+        const visMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+        if (visMembers.length < 1) return false;
+      }
+
+      if (watchlistSelection === "genre_only") {
+        const gs = getGenreGroupsForMovie(fid);
+        if (!gs || gs.length === 0) return false;
+        const hasVisibleGenre = gs.some(g => {
+          const visMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+          return visMembers.length >= 1;
+        });
+        if (!hasVisibleGenre) return false;
+      }
+
+      if (watchlistSelection === "no_genre") {
+        const gs = getGenreGroupsForMovie(fid);
+        const hasVisibleGenre = gs.some(g => {
+          const visMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+          return visMembers.length >= 1;
+        });
+        if (hasVisibleGenre) return false;
+      }
+
+      if (watchlistSelection === "no_imdb") {
+        const imdbRaw = movie.imdb_score;
+        if (imdbRaw !== undefined && imdbRaw !== null && String(imdbRaw).trim() !== "") return false;
+      }
+
+      if (watchlistSelection === "no_my_score") {
+        const myRaw = myScoreState[fid];
+        if (myRaw !== undefined && myRaw !== null && String(myRaw).trim() !== "") return false;
+      }
+
+      if (watchlistSelection === "no_poster") {
+        const posterUrl = movie.poster;
+        const isEmpty = !posterUrl || typeof posterUrl !== "string" || posterUrl.trim() === "";
+        const isMissing = missingPosters.has(fid);
+        if (!isEmpty && !isMissing) return false;
+      }
+
+      if (searchTerms.length > 0) {
+        const name = (movie.film_name || "").toLowerCase();
+        const summary = (movie.movie_summary || "").toLowerCase();
+        const actors = getActorsString(movie).toLowerCase();
+        const idStr = fid.toLowerCase();
+
+        const matched = searchTerms.some(term => {
+          return name.includes(term) || summary.includes(term) || actors.includes(term) || idStr === term;
+        });
+        if (!matched) return false;
+      }
+
+      return true;
     });
-    return card;
+
+    if (sidebarMode === "filter") {
+      if (isSidebarExcludeMode && sidebarExcludedGenreKeys.size > 0) {
+        return baseFiltered.filter(movie => {
+          const mGenres = getMovieGenreKeySet(movie.film_ID);
+          for (const exKey of sidebarExcludedGenreKeys) {
+            if (mGenres.has(exKey)) return false;
+          }
+          return true;
+        });
+      }
+
+      if (sidebarSelectedGenreKeys.size > 0) {
+        return baseFiltered.filter(movie => {
+          const mGenres = getMovieGenreKeySet(movie.film_ID);
+          if (isSidebarFilterOrMode) {
+            for (const reqKey of sidebarSelectedGenreKeys) {
+              if (mGenres.has(reqKey)) return true;
+            }
+            return false;
+          } else {
+            for (const reqKey of sidebarSelectedGenreKeys) {
+              if (!mGenres.has(reqKey)) return false;
+            }
+            return true;
+          }
+        });
+      }
+    }
+
+    return baseFiltered;
   }
 
-  function buildMovieCardElement(movie, showHidden, currentGeneralLastId, contextPrefix = "", positionIndex = null, totalCount = null) {
+  function createCardElement(movie, positionNumber = null, isSameMovieSecondary = false) {
     const fid = String(movie.film_ID);
     const card = document.createElement("div");
-    card.className = "movie-card";
-    if (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) {
-      card.classList.add("same-movie-secondary-card");
-    }
-    if (persistentHighlightedMovieId && String(persistentHighlightedMovieId) === fid) {
-      card.classList.add("highlight");
-    }
-    card.id = contextPrefix ? `movie-card-${contextPrefix}-${fid}` : `movie-card-${fid}`;
+    card.className = "movie-card" + (hiddenMoviesState[fid] ? " hidden-card" : "") + (isSameMovieSecondary ? " same-movie-secondary-card" : "");
+    card.id = "movie-card-" + fid;
     card.dataset.movieIdCard = fid;
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, input, select, textarea, label")) return;
-      handleCardClick(fid);
-    });
 
     const posterUrl = movie.poster || "";
-    const imdbText = movie.imdb_score ? "⭐ " + movie.imdb_score : "⭐ -";
-    const yearText = movie.year ? String(movie.year) : "-";
-    const durationText = movie.duration_mins ? `${Math.round(parseFloat(movie.duration_mins))}dk` : "";
-    const actorsStr = getActorsString(movie);
-    const domainText = getDomain(movie.web_scraper_start_url);
-    const countryText = (movie.country || "").trim();
-    const summaryRaw = (movie.movie_summary || "").trim();
-    const summaryDisplay = summaryRaw || "Özet bulunamadı.";
-
     const altUrls = alternativeUrlsState[fid] || [];
+    const primaryUrl = movie.web_scraper_start_url || movie.url || "#";
+    const domainName = getDomain(primaryUrl);
+    const domainFilterAttr = domainName ? `onclick="event.preventDefault(); event.stopPropagation(); setSelectedDomains(['${escapeHtml(domainName)}']); renderMovies(false);"` : "";
+    const verticalDomainHtml = domainName
+      ? `<span class="simple-vertical-domain" title="Domain'e göre filtrele: ${escapeHtml(domainName)}" ${domainFilterAttr}>${escapeHtml(domainName)}</span>`
+      : "";
+
     let altLinksHtml = "";
-    altUrls.forEach((altUrl, idx) => {
-      const label = `URL${idx + 2}`;
-      altLinksHtml += ` | <a class="alt-url-link" href="${escapeHtml(altUrl)}" target="_blank" title="${escapeHtml(altUrl)}" onclick="handleCardClick('${fid}')">${label}</a>`;
-    });
+    if (altUrls.length > 0) {
+      altUrls.forEach((aUrl, idx) => {
+        altLinksHtml += `<a href="${escapeHtml(aUrl)}" target="_blank" class="alt-url-link" title="Alternatif URL ${idx + 2}: ${escapeHtml(aUrl)}" onclick="handleCardClick('${fid}')">(${idx + 2})</a>`;
+      });
+    }
 
-    const countryHtml = countryText
-      ? `<span class="country-badge" title="${escapeHtml(countryText)}">${escapeHtml(countryText)}</span>`
-      : `<span class="country-badge"></span>`;
+    const countryText = movie.country ? escapeHtml(movie.country) : "";
+    const countryBadgeHtml = countryText
+      ? `<span class="country-badge" title="Ülke: ${countryText}">${countryText}</span>`
+      : "";
 
-    const domainContainerHtml = (domainText || countryText) ? `
-      <div class="domain-container">
-        <div class="domain-left" title="URL'leri yönetmek için domain adına tıklayın">
-          ${domainText ? `<span class="domain-badge" onclick="openUrlPopup('${fid}')">${escapeHtml(domainText)}</span>` : ""}
-          ${altLinksHtml}
-        </div>
-        ${countryHtml}
-      </div>
-    ` : "";
+    const title = escapeHtml(movie.film_name || "İsimsiz Film");
+    const year = movie.year ? `(${escapeHtml(movie.year)})` : "";
+    const duration = movie.duration_mins ? `${escapeHtml(movie.duration_mins)} dk` : "";
+    const imdb = movie.imdb_score ? `⭐ ${escapeHtml(movie.imdb_score)}` : "⭐ -";
+    const summary = escapeHtml(movie.movie_summary || "Özet bulunmuyor.");
+    const actors = escapeHtml(getActorsString(movie) || "Oyuncu bilgisi yok.");
 
-    const c1 = watchlist1State[fid] ? "checked" : "";
-    const c2 = watchlist2State[fid] ? "checked" : "";
-    const c3 = watchlist3State[fid] ? "checked" : "";
-    const cWatched = watchedState[fid] ? "checked" : "";
-    const isWatchedFilterActive = (document.getElementById("watchlistDropdown")?.value === "watched");
-    const watchedDateStr = (isWatchedFilterActive && watchedState[fid] && watchedDatesState[fid]) ? watchedDatesState[fid] : "";
-    const watchedDateHtml = watchedDateStr ? `<span class="watched-date-badge" title="İzlenme Tarihi: ${escapeHtml(watchedDateStr)}">${escapeHtml(watchedDateStr)}</span>` : "";
-    const cGlorious = gloriousState[fid] ? "checked" : "";
-    const isRadioChecked = (currentGeneralLastId === fid) ? "checked" : "";
-    const myScoreVal = myScoreState[fid] !== undefined ? myScoreState[fid] : "";
+    const isWl1 = !!watchlist1State[fid];
+    const isWl2 = !!watchlist2State[fid];
+    const isWl3 = !!watchlist3State[fid];
+    const isWatched = !!watchedState[fid];
+    const watchedDateText = isWatched ? formatWatchedDate(watchedDatesState[fid]) : "";
+    const isGlorious = !!gloriousState[fid];
     const isHidden = !!hiddenMoviesState[fid];
-    if (isHidden) {
-      card.classList.add("hidden-card");
-    }
-    const eyeBtnTitle = isHidden ? "Gizli (Tekrar görünür yapmak için tıkla)" : "Bu filmi gizle";
-    const eyeBtnIcon = isHidden ? "🙈" : "👁️";
-
-    const positionBadgeHtml = isSimpleViewMode
-      ? `<div class="card-position-badge simple-id-badge" title="Film ID: ${fid}">ID: ${fid}</div>`
-      : ((positionIndex !== null && totalCount !== null)
-        ? `<div class="card-position-badge" data-poster-url="${escapeHtml(posterUrl)}" title="Mevcut görünümdeki sırası: ${positionIndex} / ${totalCount}" onmouseenter="showPosterHoverTooltip(this.dataset.posterUrl, event.clientX, event.clientY)" onmousemove="positionPosterHoverTooltip(event.clientX, event.clientY)" onmouseleave="hidePosterHoverTooltip()">${positionIndex} / ${totalCount}</div>`
-        : "");
-
-    const rawSeriesGroup = getSeriesGroupForMovie(fid);
-    const seriesMembers = rawSeriesGroup ? (showHidden ? rawSeriesGroup.slice(1) : rawSeriesGroup.slice(1).filter(id => !hiddenMoviesState[id])) : null;
-    const hasValidSeriesGroup = seriesMembers && seriesMembers.length >= 1;
-    const isSeriesActiveGroup = activeRelationFilterSet && activeRelationFilterSet.type === 'series' && rawSeriesGroup && activeRelationFilterSet.groupKey === rawSeriesGroup[0];
-    const seriesOtherIds = hasValidSeriesGroup ? (seriesMembers.filter(id => id !== fid).join(", ") || "Tek film") : "";
-    const seriesInputVal = rawSeriesGroup ? rawSeriesGroup.slice(1).filter(id => id !== fid).join(",") : "";
-
-    const rawRemakeGroup = getRemakeGroupForMovie(fid);
-    const remakeMembers = rawRemakeGroup ? (showHidden ? rawRemakeGroup.slice(1) : rawRemakeGroup.slice(1).filter(id => !hiddenMoviesState[id])) : null;
-    const hasValidRemakeGroup = remakeMembers && remakeMembers.length >= 1;
-    const isRemakeActiveGroup = activeRelationFilterSet && activeRelationFilterSet.type === 'remake' && rawRemakeGroup && activeRelationFilterSet.groupKey === rawRemakeGroup[0];
-    const remakeOtherIds = hasValidRemakeGroup ? (remakeMembers.filter(id => id !== fid).join(", ") || "Tek film") : "";
-    const remakeInputVal = rawRemakeGroup ? rawRemakeGroup.slice(1).filter(id => id !== fid).join(",") : "";
-
-    const rawGenreGroups = getGenreGroupsForMovie(fid);
-    const validGenreGroups = rawGenreGroups.map(g => {
-      const visibleM = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-      return {
-        key: g[0],
-        rawGroup: g,
-        name: getGenreGroupName(g),
-        visibleMembers: visibleM
-      };
-    }).filter(item => item.visibleMembers.length >= 1);
-
-    let groupNameBadgesHtml = "";
-    if (hasValidSeriesGroup) {
-      const gNameStr = getSeriesGroupName(rawSeriesGroup);
-      groupNameBadgesHtml += `<div class="poster-group-name-badge ${isSeriesActiveGroup ? 'active-group' : ''}" title="Seri Filmler: ${escapeHtml(gNameStr)} — ${seriesOtherIds} (Filtrelemek için tıkla)" onclick="filterByRelationGroup('${fid}', 'series')" style="background: rgba(29, 78, 216, 0.85);">🎬 (${seriesMembers.length}) ${escapeHtml(gNameStr)}</div>`;
-    }
-    if (hasValidRemakeGroup) {
-      const rNameStr = getRemakeGroupName(rawRemakeGroup);
-      groupNameBadgesHtml += `<div class="poster-group-name-badge ${isRemakeActiveGroup ? 'active-group' : ''}" title="Remake Filmler: ${escapeHtml(rNameStr)} — ${remakeOtherIds} (Filtrelemek için tıkla)" onclick="filterByRelationGroup('${fid}', 'remake')" style="background: rgba(91, 33, 182, 0.85);">🎥 (${remakeMembers.length}) ${escapeHtml(rNameStr)}</div>`;
-    }
-    validGenreGroups.forEach(gItem => {
-      const isThisGenreActive = activeRelationFilterSet && activeRelationFilterSet.type === 'genre' && activeRelationFilterSet.groupKey === gItem.key;
-      groupNameBadgesHtml += `<div class="poster-group-name-badge ${isThisGenreActive ? 'active-group' : ''}" title="Tür: ${escapeHtml(gItem.name)} (${gItem.visibleMembers.length} film — Filtrelemek için tıkla)" onclick="filterByRelationGroup('${fid}', 'genre', '${gItem.key}')" style="background: rgba(5, 150, 105, 0.85);">🏷️ (${gItem.visibleMembers.length}) ${escapeHtml(gItem.name)}</div>`;
-    });
-
-    let badgesRightHtml = "";
-
-    const unlinkSeriesHtml = rawSeriesGroup
-      ? `<button class="btn-unlink" title="Seriden ayır" onclick="unlinkMovie('${fid}', 'series')" style="font-size:9px; background:#7f1d1d; color:#fff; border:none; padding:1px 3px; border-radius:2px; cursor:pointer;">Seri Ayır</button>`
+    const myScoreVal = myScoreState[fid] !== undefined ? escapeHtml(myScoreState[fid]) : "";
+    const posBadgeHtml = positionNumber !== null
+      ? `<div class="card-position-badge" title="Sıra No: ${positionNumber} (ID: ${fid})">#${positionNumber}</div>`
       : "";
 
-    const unlinkRemakeHtml = rawRemakeGroup
-      ? `<button class="btn-unlink" title="Remake'den ayır" onclick="unlinkMovie('${fid}', 'remake')" style="font-size:9px; background:#5b21b6; color:#fff; border:none; padding:1px 3px; border-radius:2px; cursor:pointer;">Remake Ayır</button>`
-      : "";
+    const seriesGroup = getSeriesGroupForMovie(fid);
+    const remakeGroup = getRemakeGroupForMovie(fid);
+    const genreGroups = getGenreGroupsForMovie(fid);
 
-    let genrePillsHtml = "";
-    if (rawGenreGroups.length > 0) {
-      genrePillsHtml = `<div class="genre-tags-list">`;
-      rawGenreGroups.forEach(g => {
+    const seriesTargetIds = seriesGroup ? seriesGroup.slice(1).filter(id => id !== fid) : [];
+    const remakeTargetIds = remakeGroup ? remakeGroup.slice(1).filter(id => id !== fid) : [];
+
+    const seriesInputVal = seriesTargetIds.join(", ");
+    const remakeInputVal = remakeTargetIds.join(", ");
+
+    let rightBadgesHtml = "";
+    let bottomBadgesHtml = "";
+
+    const isActiveSeries = activeRelationFilterSet && activeRelationFilterSet.type === 'series' && activeRelationFilterSet.set.has(fid);
+    const isActiveRemake = activeRelationFilterSet && activeRelationFilterSet.type === 'remake' && activeRelationFilterSet.set.has(fid);
+
+    if (seriesGroup) {
+      const sName = getSeriesGroupName(seriesGroup);
+      const sBg = getGroupColor(seriesGroup[0]);
+      bottomBadgesHtml += `<div class="poster-group-name-badge ${isActiveSeries ? 'active-group' : ''}" style="background:${sBg};" title="Seri Grubu: ${escapeHtml(sName)} (Filtrelemek/Kaldırmak için tıkla)" onclick="event.preventDefault(); event.stopPropagation(); filterByRelationGroup('${fid}', 'series')">🎬 ${escapeHtml(sName)}</div>`;
+    }
+
+    if (remakeGroup) {
+      const rName = getRemakeGroupName(remakeGroup);
+      const rBg = getGroupColor(remakeGroup[0]);
+      bottomBadgesHtml += `<div class="poster-group-name-badge ${isActiveRemake ? 'active-group' : ''}" style="background:${rBg};" title="Remake Grubu: ${escapeHtml(rName)} (Filtrelemek/Kaldırmak için tıkla)" onclick="event.preventDefault(); event.stopPropagation(); filterByRelationGroup('${fid}', 'remake')">🎥 ${escapeHtml(rName)}</div>`;
+    }
+
+    if (genreGroups.length > 0) {
+      genreGroups.forEach(g => {
         const gKey = g[0];
         const gName = getGenreGroupName(g);
-        genrePillsHtml += `
-          <span class="genre-tag-pill" title="${escapeHtml(gName)}">
-            <span class="g-pill-text" onclick="filterByRelationGroup('${fid}', 'genre', '${gKey}')">${escapeHtml(gName)}</span>
-            <button type="button" class="genre-tag-remove-btn" title="${escapeHtml(gName)} türünden ayır" onclick="unlinkMovie('${fid}', 'genre', '${gKey}')">×</button>
-          </span>
-        `;
+        const gBg = getGroupColor(gKey);
+        const isActiveGenre = activeRelationFilterSet && activeRelationFilterSet.type === 'genre' && activeRelationFilterSet.groupKey === gKey;
+        bottomBadgesHtml += `<div class="poster-group-name-badge ${isActiveGenre ? 'active-group' : ''}" style="background:${gBg};" title="Tür: ${escapeHtml(gName)} (Filtrelemek/Kaldırmak için tıkla)" onclick="event.preventDefault(); event.stopPropagation(); filterByRelationGroup('${fid}', 'genre', '${escapeHtml(gKey)}')">🏷️ ${escapeHtml(gName)}</div>`;
       });
-      genrePillsHtml += `</div>`;
     }
 
-    const titleTooltip = isSimpleViewMode ? summaryDisplay : movie.film_name;
+    let genrePillsHtml = "";
+    if (genreGroups.length > 0) {
+      genrePillsHtml = `<div class="genre-tags-list">` + genreGroups.map(g => {
+        const gKey = g[0];
+        const gName = getGenreGroupName(g);
+        return `
+          <span class="genre-tag-pill" title="Tür: ${escapeHtml(gName)}">
+            <span class="g-pill-text" onclick="event.stopPropagation(); filterByRelationGroup('${fid}', 'genre', '${escapeHtml(gKey)}')">${escapeHtml(gName)}</span>
+            <button type="button" class="genre-tag-remove-btn" title="Bu türü kaldır" onclick="event.stopPropagation(); unlinkMovie('${fid}', 'genre', '${escapeHtml(gKey)}')">&times;</button>
+          </span>
+        `;
+      }).join("") + `</div>`;
+    }
 
-    const verticalDomainHtml = domainText
-      ? `<span class="simple-vertical-domain" title="URL'leri yönetmek için domain adına tıklayın (${escapeHtml(domainText)})" onclick="openUrlPopup('${fid}')">${escapeHtml(domainText)}</span>`
-      : "";
+    const unlinkSeriesBtnHtml = seriesGroup ? `<button type="button" class="btn-unlink" title="Seri grubundan çıkar" onclick="unlinkMovie('${fid}', 'series')">&times;</button>` : "";
+    const unlinkRemakeBtnHtml = remakeGroup ? `<button type="button" class="btn-unlink" title="Remake grubundan çıkar" onclick="unlinkMovie('${fid}', 'remake')">&times;</button>` : "";
+
+    const checkedRadioId = getCheckedRadioMovieId();
+    const isRadioSelected = !!(checkedRadioId && checkedRadioId === fid);
 
     card.innerHTML = `
-      ${verticalDomainHtml}
-      <div class="watchlist-group" title="İzleme Listeleri (1, 2, 3)">
-        <input type="checkbox" class="watchlist-checkbox" ${c1} title="İzleme Listesi 1" onchange="updateWatchlist(1, '${fid}', this.checked)">
-        <input type="checkbox" class="watchlist-checkbox" ${c2} title="İzleme Listesi 2" onchange="updateWatchlist(2, '${fid}', this.checked)">
-        <input type="checkbox" class="watchlist-checkbox" ${c3} title="İzleme Listesi 3" onchange="updateWatchlist(3, '${fid}', this.checked)">
-      </div>
-      ${positionBadgeHtml}
-      <div class="glorious-group" title="Muhteşem Filmler olarak işaretle">
-        <input type="checkbox" class="glorious-checkbox" ${cGlorious} title="Muhteşem Filmler" onchange="updateGlorious('${fid}', this.checked)">
-      </div>
-      <div class="poster-badges-right">
-        ${badgesRightHtml}
-      </div>
       <div class="poster-wrapper">
-        <img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(movie.film_name)}" loading="lazy" onerror="this.onerror=null; this.src='https://via.placeholder.com/210x290?text=Afi%C5%9F+Yok'; missingPosters.add('${fid}'); schedulePosterScanRender();">
-        <div class="select-id-radio-wrap" title="Bu filmin ID'sini Son ID kutucuğuna ata">
-          <input type="radio" name="selectedMovieRadio" class="select-id-radio" ${isRadioChecked} onchange="selectMovieIdFromCardRadio('${fid}')">
+        ${verticalDomainHtml}
+        <div class="watchlist-group" title="İzleme Listeleri (1, 2, 3)">
+          <input type="checkbox" class="watchlist-checkbox" title="İzleme Listem 1" ${isWl1 ? "checked" : ""} onchange="updateWatchlist(1, '${fid}', this.checked)">
+          <input type="checkbox" class="watchlist-checkbox" title="İzleme Listem 2" ${isWl2 ? "checked" : ""} onchange="updateWatchlist(2, '${fid}', this.checked)">
+          <input type="checkbox" class="watchlist-checkbox" title="İzleme Listem 3" ${isWl3 ? "checked" : ""} onchange="updateWatchlist(3, '${fid}', this.checked)">
         </div>
-        <div class="poster-badges-bottom">
-          ${groupNameBadgesHtml}
+        ${posBadgeHtml}
+        <div class="glorious-group" title="Muhteşem Film">
+          <input type="checkbox" class="glorious-checkbox" title="Muhteşem Film" ${isGlorious ? "checked" : ""} onchange="updateGlorious('${fid}', this.checked)">
         </div>
-        <button class="hide-movie-btn ${isHidden ? 'is-hidden' : ''}" title="${eyeBtnTitle}" onclick="toggleHiddenMovie('${fid}')">${eyeBtnIcon}</button>
+        <div class="poster-badges-right">${rightBadgesHtml}</div>
+        <div class="poster-badges-bottom">${bottomBadgesHtml}</div>
+        <div class="select-id-radio-wrap" title="ID Seç (Son ID'ye yaz ve scroll yap)">
+          <input type="radio" name="selectedMovieRadio" class="select-id-radio" ${isRadioSelected ? "checked" : ""} onchange="if(this.checked) selectMovieIdFromCardRadio('${fid}')">
+        </div>
+        <button type="button" class="hide-movie-btn ${isHidden ? 'is-hidden' : ''}" title="${isHidden ? 'Gizliliği Kaldır (Göster)' : 'Filmi Gizle'}" onclick="event.preventDefault(); event.stopPropagation(); toggleHideMovie('${fid}')">${isHidden ? '🚫' : '👁️'}</button>
+        <img src="${escapeHtml(posterUrl)}" alt="${title}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://via.placeholder.com/210x290?text=Afi%C5%9F+Yok';">
+      </div>
+      <div class="card-details">
+        <div class="domain-container">
+          <div class="domain-left">
+            <span class="domain-badge" title="URL'leri Düzenle (Ana + Alternatif)" onclick="event.stopPropagation(); openUrlPopup('${fid}')">${escapeHtml(domainName)}</span>${altLinksHtml}
+          </div>
+          ${countryBadgeHtml}
+        </div>
+        <a href="${escapeHtml(primaryUrl)}" target="_blank" class="movie-title ${isSameMovieSecondary ? 'same-movie-secondary-title' : ''}" title="${title}" onclick="handleMovieTitleClick(event, '${fid}')">${title}</a>
+        <div class="meta-info">
+          <span>${imdb}</span>
+          <span>${year}</span>
+          <span>${duration}</span>
+          <span class="film-id-badge">ID: ${fid}</span>
+        </div>
+        <div class="summary-text" title="${summary}">${summary}</div>
+        <div class="actors-text" title="${actors}">${actors}</div>
+      </div>
+      <div class="card-relation-bar">
+        <div class="relation-input-wrap">
+          <span class="relation-label" title="Seri Film ID">🎬 Seri ID:</span>
+          <input type="text" class="relation-input" id="rel-series-${fid}" value="${escapeHtml(seriesInputVal)}" placeholder="ID" onkeydown="if(event.key==='Enter'){ linkMovies('${fid}', this.value, 'series'); }">
+          <button type="button" class="btn-add-group" title="Seri Grup Seç veya Oluştur" onclick="openGroupSelectPopup('${fid}', 'series')">+</button>
+          ${unlinkSeriesBtnHtml}
+        </div>
+        <div class="relation-input-wrap">
+          <span class="relation-label" title="Remake / Benzer Film ID">🎥 Remake ID:</span>
+          <input type="text" class="relation-input" id="rel-remake-${fid}" value="${escapeHtml(remakeInputVal)}" placeholder="ID" onkeydown="if(event.key==='Enter'){ linkMovies('${fid}', this.value, 'remake'); }">
+          <button type="button" class="btn-add-remake" title="Remake Grup Seç veya Oluştur" onclick="openGroupSelectPopup('${fid}', 'remake')">+</button>
+          ${unlinkRemakeBtnHtml}
+        </div>
+        <div class="relation-input-wrap">
+          <span class="relation-label" title="Türler ID">🏷️ Türler ID:</span>
+          <input type="text" class="relation-input" id="rel-genre-${fid}" value="" placeholder="ID" onkeydown="if(event.key==='Enter'){ linkMovies('${fid}', this.value, 'genre'); }">
+          <button type="button" class="btn-add-genre" title="Tür Seç veya Oluştur" onclick="openGroupSelectPopup('${fid}', 'genre')">+</button>
+        </div>
+        ${genrePillsHtml}
       </div>
       <div class="card-user-actions">
         <div class="watched-wrap">
-          <label class="watched-label" title="${watchedDateStr ? 'İzlediklerim (' + escapeHtml(watchedDateStr) + ')' : 'İzlediklerim'}">
-            <input type="checkbox" class="watched-checkbox" ${cWatched} onchange="updateWatched('${fid}', this.checked)"> İzledim
+          <label class="watched-label" title="İzledim">
+            <input type="checkbox" class="watched-checkbox" ${isWatched ? "checked" : ""} onchange="updateWatched('${fid}', this.checked)">
+            <span>İzledim</span>
           </label>
-          ${watchedDateHtml}
+          <span class="watched-date-badge" data-watched-date-id="${fid}" style="${isWatched && watchedDateText ? '' : 'display:none;'}" title="İzlenme Tarihi">${escapeHtml(watchedDateText)}</span>
         </div>
-        <span class="film-id-badge" title="Film ID">ID: ${fid}</span>
-        <div class="score-container" title="Puanım (1-10)">
+        <div class="score-container" title="Kendi Puanım">
           <span>Puanım:</span>
-          <input type="number" class="score-input" min="0" max="10" step="0.1" value="${myScoreVal}" onchange="updateMyScore('${fid}', this.value)">
+          <input type="text" class="score-input" value="${myScoreVal}" placeholder="-" onchange="updateMyScore('${fid}', this.value)">
         </div>
-      </div>
-      <div class="card-relation-bar">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div class="relation-input-wrap" title="Seri ID'si yazıp Enter'a basın">
-            <span class="relation-label">🎬 Seri:</span>
-            <input type="text" inputmode="numeric" class="relation-input" value="${escapeHtml(seriesInputVal)}" placeholder="ID" onfocus="this.select()" onkeydown="if(event.key==='Enter'){ this.blur(); }" onblur="linkMovies('${fid}', this.value, 'series');">
-            <button class="btn-add-group group-popup-trigger" type="button" data-type="series" data-movie-id="${fid}" title="Mevcut bir seri grubuna dahil et veya yeni oluştur (+)">+</button>
-          </div>
-          ${unlinkSeriesHtml}
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div class="relation-input-wrap" title="Remake ID'si yazıp Enter'a basın">
-            <span class="relation-label">🎥 Remake:</span>
-            <input type="text" inputmode="numeric" class="relation-input" value="${escapeHtml(remakeInputVal)}" placeholder="ID" onfocus="this.select()" onkeydown="if(event.key==='Enter'){ this.blur(); }" onblur="linkMovies('${fid}', this.value, 'remake');" style="color:#d8b4fe; border-color:#7c3aed;">
-            <button class="btn-add-remake group-popup-trigger" type="button" data-type="remake" data-movie-id="${fid}" title="Mevcut bir remake grubuna dahil et veya yeni oluştur (+)">+</button>
-          </div>
-          ${unlinkRemakeHtml}
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 2px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="relation-input-wrap" title="Yeni tür grubu oluşturmak için başka bir film ID'si yazın veya + ile mevcut türlerden seçin">
-              <span class="relation-label">🏷️ Tür:</span>
-              <input type="text" inputmode="numeric" class="relation-input" value="" placeholder="ID" onfocus="this.select()" onkeydown="if(event.key==='Enter'){ this.blur(); }" onblur="linkMovies('${fid}', this.value, 'genre');" style="color:#a7f3d0; border-color:#10b981;">
-              <button class="btn-add-genre group-popup-trigger" type="button" data-type="genre" data-movie-id="${fid}" title="Mevcut türlerden çoklu seç veya yeni oluştur (+)">+</button>
-            </div>
-          </div>
-          ${genrePillsHtml}
-        </div>
-      </div>
-      <div class="card-details">
-        ${domainContainerHtml}
-        <a class="movie-title${(isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) ? ' same-movie-secondary-title' : ''}" href="${escapeHtml(movie.web_scraper_start_url)}" target="_blank" title="${escapeHtml(titleTooltip)}" onclick="handleMovieTitleClick(event, '${fid}')">${escapeHtml(movie.film_name)}</a>
-        <div class="meta-info">
-          <span>${imdbText}</span>
-          <span>${durationText}</span>
-          <span>${yearText}</span>
-        </div>
-        <div class="summary-text" title="${escapeHtml(summaryDisplay)}">${escapeHtml(summaryDisplay)}</div>
-        <div class="actors-text" title="Oyuncular: ${escapeHtml(actorsStr || 'Bilgi yok')}">🎭 ${escapeHtml(actorsStr || 'Oyuncu bilgisi yok')}</div>
       </div>
     `;
-
     return card;
   }
 
-  function handleTableCellOverflowTooltip(td, clientX, clientY) {
-    if (!td) return;
-    if (td.scrollWidth > td.clientWidth + 1) {
-      const fullText = td.dataset.fullText || td.textContent || "";
-      if (fullText && fullText !== "-") {
-        showSummaryHoverTooltip(fullText, clientX, clientY);
-      }
-    }
+  function createAddMovieToGenreCard(genreKey) {
+    const genreGroup = genreMoviesGroupsState.find(g => g[0] === genreKey);
+    const gName = genreGroup ? getGenreGroupName(genreGroup) : "Tür";
+
+    const addCard = document.createElement("div");
+    addCard.className = "add-movie-to-genre-card";
+    addCard.title = `"${gName}" türüne toplu film ekle`;
+    addCard.onclick = () => openBulkAddMoviesToGenrePopup(genreKey);
+
+    addCard.innerHTML = `
+      <div class="add-movie-plus-circle">+</div>
+      <div class="add-movie-label">Film Ekle<br><span style="font-size:11px; color:#6ee7b7; font-weight:normal;">(${escapeHtml(gName)})</span></div>
+    `;
+    return addCard;
   }
 
-  function buildTableRowElement(movie, currentGeneralLastId, contextPrefix = "", positionIndex = null) {
-    const fid = String(movie.film_ID);
+  function createTableAddGenreRow(genreKey) {
+    const genreGroup = genreMoviesGroupsState.find(g => g[0] === genreKey);
+    const gName = genreGroup ? getGenreGroupName(genreGroup) : "Tür";
     const tr = document.createElement("tr");
-    if (persistentHighlightedMovieId && String(persistentHighlightedMovieId) === fid) {
-      tr.classList.add("highlight");
-    }
-    if ((isRelatedSideBySideMode && relatedSecondaryMovieIdsSet.has(fid)) ||
-        (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid))) {
-      tr.classList.add("related-secondary-row");
-    }
-    if (isSameMoviesSideBySideMode && sameNameSecondaryMovieIdsSet.has(fid)) {
-      tr.classList.add("same-movie-secondary-row");
-    }
-    const isHidden = !!hiddenMoviesState[fid];
-    if (isHidden) {
-      tr.classList.add("hidden-row");
-    }
-    tr.id = contextPrefix ? `movie-card-${contextPrefix}-${fid}` : `movie-card-${fid}`;
-    tr.dataset.movieIdCard = fid;
-
-    tr.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, input, select, textarea, label")) return;
-      handleCardClick(fid);
-    });
-
-    const posterUrl = movie.poster || "";
-    const siraDisplay = positionIndex !== null ? String(positionIndex) : fid;
-    const imdbDisplay = movie.imdb_score ? String(movie.imdb_score) : "-";
-    const myScoreVal = myScoreState[fid] !== undefined ? myScoreState[fid] : "";
-    const myScoreDisplay = (myScoreVal !== "" && !isNaN(parseFloat(myScoreVal))) ? String(myScoreVal) : "-";
-    const yearDisplay = movie.year ? String(movie.year) : "-";
-    const durationDisplay = movie.duration_mins ? String(Math.round(parseFloat(movie.duration_mins))) : "-";
-    const summaryRaw = (movie.movie_summary || "").trim() || "Özet bulunamadı.";
-    const actorsStr = getActorsString(movie) || "-";
-
-    const genreGroups = getGenreGroupsForMovie(fid);
-    const genreNamesArr = genreGroups.map(g => getGenreGroupName(g)).filter(Boolean);
-    const genresDisplay = genreNamesArr.length > 0 ? genreNamesArr.join(", ") : "-";
-
-    const c1 = watchlist1State[fid] ? "checked" : "";
-    const c2 = watchlist2State[fid] ? "checked" : "";
-    const c3 = watchlist3State[fid] ? "checked" : "";
-    const cWatched = watchedState[fid] ? "checked" : "";
-    const cGlorious = gloriousState[fid] ? "checked" : "";
-    const isRadioChecked = (currentGeneralLastId === fid) ? "checked" : "";
-    const eyeBtnTitle = isHidden ? "Gizli (Tekrar görünür yapmak için tıkla)" : "Bu filmi gizle";
-    const eyeBtnIcon = isHidden ? "🙈" : "👁️";
-
+    tr.className = "tbl-add-genre-row";
     tr.innerHTML = `
-      <td class="col-center">
-        <span class="tbl-sira-no" data-poster-url="${escapeHtml(posterUrl)}" title="Afiş önizlemesi için üzerine gelin (Film ID: ${fid})" onmouseenter="showPosterHoverTooltip(this.dataset.posterUrl, event.clientX, event.clientY)" onmousemove="positionPosterHoverTooltip(event.clientX, event.clientY)" onmouseleave="hidePosterHoverTooltip()">${escapeHtml(siraDisplay)}</span>
+      <td colspan="12">
+        <button type="button" class="tbl-add-genre-btn" title='"${escapeHtml(gName)}" türüne toplu film ekle'>+ "${escapeHtml(gName)}" Türüne Film Ekle</button>
       </td>
-      <td class="col-title">
-        <a class="tbl-title-link" href="${escapeHtml(movie.web_scraper_start_url)}" target="_blank" data-summary="${escapeHtml(summaryRaw)}" onclick="handleMovieTitleClick(event, '${fid}')" onmouseenter="showSummaryHoverTooltip(this.dataset.summary, event.clientX, event.clientY)" onmousemove="positionSummaryHoverTooltip(event.clientX, event.clientY)" onmouseleave="hideSummaryHoverTooltip()">${escapeHtml(movie.film_name)}</a>
-      </td>
-      <td class="col-narrow">${escapeHtml(imdbDisplay)}</td>
-      <td class="col-narrow" title="Benim Puanım (Şu an: ${escapeHtml(myScoreDisplay)})">
-        <input type="number" class="tbl-score-input" min="0" max="10" step="0.1" placeholder="-" value="${escapeHtml(String(myScoreVal))}" onchange="updateMyScore('${fid}', this.value)">
-      </td>
-      <td class="col-center">${escapeHtml(yearDisplay)}</td>
-      <td class="col-narrow">${escapeHtml(durationDisplay)}</td>
-      <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c1} title="İzleme Listem 1" onchange="updateWatchlist(1, '${fid}', this.checked)">
-      </td>
-      <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c2} title="İzleme Listem 2" onchange="updateWatchlist(2, '${fid}', this.checked)">
-      </td>
-      <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c3} title="İzleme Listem 3" onchange="updateWatchlist(3, '${fid}', this.checked)">
-      </td>
-      <td class="col-center">
-        <input type="checkbox" class="tbl-cb tbl-cb-watched" ${cWatched} title="İzlediklerim" onchange="updateWatched('${fid}', this.checked)">
-      </td>
-      <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-glorious" ${cGlorious} title="Muhteşem Filmler" onchange="updateGlorious('${fid}', this.checked)">
-      </td>
-      <td class="col-center">
-        <button type="button" class="tbl-eye-btn ${isHidden ? 'is-hidden' : ''}" title="${eyeBtnTitle}" onclick="toggleHiddenMovie('${fid}')">${eyeBtnIcon}</button>
-      </td>
-      <td class="col-center">
-        <input type="radio" name="selectedMovieRadio" class="tbl-radio" ${isRadioChecked} title="Filmi Seç (Son ID'ye ata)" onchange="selectMovieIdFromCardRadio('${fid}')">
-      </td>
-      <td class="tbl-genres-cell" data-full-text="${escapeHtml(genresDisplay)}" title="${escapeHtml(genresDisplay)}" onmouseenter="handleTableCellOverflowTooltip(this, event.clientX, event.clientY)" onmousemove="positionSummaryHoverTooltip(event.clientX, event.clientY)" onmouseleave="hideSummaryHoverTooltip()">${escapeHtml(genresDisplay)}</td>
-      <td class="tbl-actors-cell" data-full-text="${escapeHtml(actorsStr)}" title="${escapeHtml(actorsStr)}" onmouseenter="handleTableCellOverflowTooltip(this, event.clientX, event.clientY)" onmousemove="positionSummaryHoverTooltip(event.clientX, event.clientY)" onmouseleave="hideSummaryHoverTooltip()">${escapeHtml(actorsStr)}</td>
     `;
+    const btn = tr.querySelector("button");
+    if (btn) btn.onclick = () => openBulkAddMoviesToGenrePopup(genreKey);
     return tr;
   }
 
-  function buildTableViewElement(movies, currentGeneralLastId, contextPrefix = "", startIndexOffset = 0, addGenreKey = null) {
+  function buildArchiveTableElement(moviesList, startIndexOffset = 0, isGroupedMode = false, secondaryIdsSet = new Set()) {
     const wrap = document.createElement("div");
     wrap.className = "archive-table-wrap";
 
     const table = document.createElement("table");
     table.className = "archive-data-table";
-    table.innerHTML = `
-      <thead>
-        <tr>
-          <th class="col-center">Sıra No</th>
-          <th class="col-title">Ad</th>
-          <th class="col-narrow">IMDB<br>Puanı</th>
-          <th class="col-narrow">Benim<br>Puanım</th>
-          <th class="col-center">Yıl</th>
-          <th class="col-narrow">Süre<br>(dk)</th>
-          <th class="col-narrow">İzleme<br>Listem 1</th>
-          <th class="col-narrow">İzleme<br>Listem 2</th>
-          <th class="col-narrow">İzleme<br>Listem 3</th>
-          <th class="col-center">İzlediklerim</th>
-          <th class="col-narrow">Muhteşem<br>Filmler</th>
-          <th class="col-center">Gizle</th>
-          <th class="col-center">Filmi Seç</th>
-          <th>Türler</th>
-          <th>Oyuncular</th>
-        </tr>
-      </thead>
+
+    const thead = document.createElement("thead");
+    thead.innerHTML = `
+      <tr>
+        <th class="col-center">Seç</th>
+        <th class="col-center">Sıra No</th>
+        <th class="col-center">ID</th>
+        <th class="col-title">Film Adı</th>
+        <th class="col-center">IMDb</th>
+        <th class="col-center">Yıl</th>
+        <th class="col-center">Süre</th>
+        <th class="col-narrow">Kendi Puanım</th>
+        <th class="col-narrow">İzleme Listesi</th>
+        <th class="col-narrow">İzledim</th>
+        <th class="col-narrow">Muhteşem Film</th>
+        <th class="col-narrow">Gizle</th>
+        <th>Türler</th>
+        <th>Oyuncular</th>
+      </tr>
     `;
+    table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
-    movies.forEach((movie, idx) => {
-      tbody.appendChild(buildTableRowElement(movie, currentGeneralLastId, contextPrefix, startIndexOffset + idx + 1));
-    });
+    const checkedRadioId = getCheckedRadioMovieId();
 
-    if (addGenreKey) {
-      const addTr = document.createElement("tr");
-      addTr.className = "tbl-add-genre-row";
-      const addTd = document.createElement("td");
-      addTd.colSpan = 15;
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "tbl-add-genre-btn";
-      addBtn.textContent = "+ Bu Türe Film Ekle";
-      addBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openBulkAddMoviesToGenrePopup(addGenreKey);
-      });
-      addTd.appendChild(addBtn);
-      addTr.appendChild(addTd);
-      tbody.appendChild(addTr);
-    }
+    moviesList.forEach((movie, idx) => {
+      const fid = String(movie.film_ID);
+      const posNum = isGroupedMode ? (idx + 1) : (startIndexOffset + idx + 1);
+      const isHidden = !!hiddenMoviesState[fid];
+      const isWlAny = !!(watchlist1State[fid] || watchlist2State[fid] || watchlist3State[fid]);
+      const isWatched = !!watchedState[fid];
+      const isGlorious = !!gloriousState[fid];
+      const myScoreVal = myScoreState[fid] !== undefined ? escapeHtml(myScoreState[fid]) : "";
+      const isRadioSelected = !!(checkedRadioId && checkedRadioId === fid);
+      const isHighlighted = !!(persistentHighlightedMovieId && String(persistentHighlightedMovieId) === fid);
+      const isSecondary = !!(secondaryIdsSet && secondaryIdsSet.has(fid));
+
+      const primaryUrl = movie.web_scraper_start_url || movie.url || "#";
+      const posterUrl = movie.poster || "";
+      const title = escapeHtml(movie.film_name || "İsimsiz Film");
+      const summary = escapeHtml(movie.movie_summary || "Özet bulunmuyor.");
+      const imdb = movie.imdb_score ? escapeHtml(movie.imdb_score) : "-";
+      const year = movie.year ? escapeHtml(movie.year) : "-";
+      const duration = movie.duration_mins ? `${escapeHtml(movie.duration_mins)} dk` : "-";
+      const actorsText = getActorsString(movie) || "-";
+
+      const genreGroups = getGenreGroupsForMovie(fid);
+      const genresText = genreGroups.length > 0
+        ? genreGroups.map(g => getGenreGroupName(g)).join(", ")
+        : "-";
+
+      const tr = document.createElement("tr");
+      tr.id = "movie-card-" + fid;
+      tr.dataset.movieIdCard = fid;
+      if (isHidden) tr.classList.add("hidden-row");
+      if (isHighlighted) tr.classList.add("highlight");
+      if (isSecondary) tr.classList.add("same-movie-secondary-row");
+
+      tr.innerHTML = `
+        <td class="col-center">
+          <input type="radio" name="selectedMovieRadio" class="tbl-radio" title="ID Seç (Son ID'ye yaz ve scroll yap)" ${isRadioSelected ? "checked" : ""}>
+        </td>
+        <td class="col-center">
+          <span class="tbl-sira-no" title="Afiş Önizleme (Sıra No: ${posNum}, ID: ${fid})">#${posNum}</span>
+        </td>
+        <td class="col-center" style="color:#9ca3af; font-weight:bold;">${fid}</td>
+        <td class="col-title">
+          <a href="${escapeHtml(primaryUrl)}" target="_blank" class="tbl-title-link ${isSecondary ? 'same-movie-secondary-title' : ''}">${title}</a>
+        </td>
+        <td class="col-center" style="color:#f5c518; font-weight:bold;">${imdb}</td>
+        <td class="col-center">${year}</td>
+        <td class="col-center">${duration}</td>
+        <td class="col-center">
+          <input type="text" class="tbl-score-input" value="${myScoreVal}" placeholder="-" title="Kendi Puanım">
+        </td>
+        <td class="col-center">
+          <input type="checkbox" class="tbl-cb tbl-cb-wl" title="İzleme Listesi" ${isWlAny ? "checked" : ""}>
+        </td>
+        <td class="col-center">
+          <input type="checkbox" class="tbl-cb tbl-cb-watched" title="İzledim" ${isWatched ? "checked" : ""}>
+        </td>
+        <td class="col-center">
+          <input type="checkbox" class="tbl-cb tbl-cb-glorious" title="Muhteşem Film" ${isGlorious ? "checked" : ""}>
+        </td>
+        <td class="col-center">
+          <button type="button" class="tbl-eye-btn ${isHidden ? 'is-hidden' : ''}" title="${isHidden ? 'Gizliliği Kaldır (Göster)' : 'Filmi Gizle'}">${isHidden ? '🚫' : '👁️'}</button>
+        </td>
+        <td class="tbl-genres-cell" title="${escapeHtml(genresText)}">${escapeHtml(genresText)}</td>
+        <td class="tbl-actors-cell" title="${escapeHtml(actorsText)}">${escapeHtml(actorsText)}</td>
+      `;
+
+      const radioEl = tr.querySelector(".tbl-radio");
+      if (radioEl) {
+        radioEl.addEventListener("change", () => {
+          if (radioEl.checked) selectMovieIdFromCardRadio(fid);
+        });
+      }
+
+      const siraEl = tr.querySelector(".tbl-sira-no");
+      if (siraEl) {
+        siraEl.addEventListener("mouseenter", (e) => showPosterHoverTooltip(posterUrl, e.clientX, e.clientY));
+        siraEl.addEventListener("mousemove", (e) => positionPosterHoverTooltip(e.clientX, e.clientY));
+        siraEl.addEventListener("mouseleave", hidePosterHoverTooltip);
+      }
+
+      const titleLinkEl = tr.querySelector(".tbl-title-link");
+      if (titleLinkEl) {
+        titleLinkEl.addEventListener("click", (e) => handleMovieTitleClick(e, fid));
+        titleLinkEl.addEventListener("mouseenter", (e) => showSummaryHoverTooltip(summary, e.clientX, e.clientY));
+        titleLinkEl.addEventListener("mousemove", (e) => positionSummaryHoverTooltip(e.clientX, e.clientY));
+        titleLinkEl.addEventListener("mouseleave", hideSummaryHoverTooltip);
+      }
+
+      const scoreInp = tr.querySelector(".tbl-score-input");
+      if (scoreInp) {
+        scoreInp.addEventListener("change", () => updateMyScore(fid, scoreInp.value));
+      }
+
+      const wlCb = tr.querySelector(".tbl-cb-wl");
+      if (wlCb) {
+        wlCb.addEventListener("change", () => {
+          updateWatchlist(1, fid, wlCb.checked);
+        });
+      }
+
+      const watchedCb = tr.querySelector(".tbl-cb-watched");
+      if (watchedCb) {
+        watchedCb.addEventListener("change", () => updateWatched(fid, watchedCb.checked));
+      }
+
+      const gloriousCb = tr.querySelector(".tbl-cb-glorious");
+      if (gloriousCb) {
+        gloriousCb.addEventListener("change", () => updateGlorious(fid, gloriousCb.checked));
+      }
+
+      const hideBtn = tr.querySelector(".tbl-eye-btn");
+      if (hideBtn) {
+        hideBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          hidePosterHoverTooltip();
+          toggleHideMovie(fid);
+        });
+      }
+
+      tbody.appendChild(tr);
+    });
 
     table.appendChild(tbody);
     wrap.appendChild(table);
     return wrap;
   }
 
-  function populateGroupMoviesContainer(moviesContainer, groupKey, expand) {
-    if (!moviesContainer) return;
-    if (!expand) {
-      moviesContainer.innerHTML = "";
+  function toggleAllGroupsAccordion() {
+    const containers = document.querySelectorAll(".group-movies-container");
+    const btn = document.getElementById("toggleAllGroupsBtn");
+    if (containers.length === 0) return;
+
+    const anyExpanded = Array.from(containers).some(c => !c.classList.contains("collapsed"));
+    if (anyExpanded) {
+      containers.forEach(c => c.classList.add("collapsed"));
+      document.querySelectorAll(".group-collapse-icon").forEach(ic => ic.innerText = "▼ Aç");
+      if (btn) btn.innerText = "📂 Tümünü Aç";
+    } else {
+      containers.forEach(c => c.classList.remove("collapsed"));
+      document.querySelectorAll(".group-collapse-icon").forEach(ic => ic.innerText = "▲ Kapat");
+      if (btn) btn.innerText = "📁 Tümünü Kapat";
+    }
+  }
+
+  function renderMovies(shouldScrollToLastId = false, skipPageReset = false) {
+    if (!skipPageReset) {
+      currentPage = 1;
+    }
+    hidePosterHoverTooltip();
+    hideSummaryHoverTooltip();
+    const container = document.getElementById("movieGridContainer");
+    const sort1 = document.getElementById("sortSelect1").value;
+    const sort2 = document.getElementById("sortSelect2").value;
+    const watchlistSelection = document.getElementById("watchlistDropdown").value;
+    const linkedGroupsSort = document.getElementById("linkedGroupsSortSelect").value;
+    const showHidden = document.getElementById("showHiddenCheckbox").checked;
+
+    const linkedSortContainer = document.getElementById("linkedSortContainer");
+    const toggleAllGroupsBtn = document.getElementById("toggleAllGroupsBtn");
+
+    if (watchlistSelection === "linked_only" || watchlistSelection === "remake_only" || watchlistSelection === "genre_only") {
+      linkedSortContainer.classList.add("visible");
+    } else {
+      linkedSortContainer.classList.remove("visible");
+    }
+
+    const filtered = filterMoviesList();
+    if (sidebarMode === "filter") {
+      renderSidebarGenreListbox(filtered, showHidden);
+    }
+
+    activeGroupedDataCache.clear();
+    container.innerHTML = "";
+
+    if ((watchlistSelection === "linked_only" || watchlistSelection === "remake_only" || watchlistSelection === "genre_only") && !activeRelationFilterSet) {
+      toggleAllGroupsBtn.classList.add("visible");
+      toggleAllGroupsBtn.innerText = "📂 Tümünü Aç";
+
+      const filteredIdSet = new Set(filtered.map(m => String(m.film_ID)));
+      let groupsSource = null;
+      let prefixIcon = "🎬";
+
+      if (watchlistSelection === "linked_only") {
+        groupsSource = seriesMoviesGroupsState;
+        prefixIcon = "🎬";
+      } else if (watchlistSelection === "remake_only") {
+        groupsSource = remakeMoviesGroupsState;
+        prefixIcon = "🎥";
+      } else {
+        groupsSource = genreMoviesGroupsState;
+        prefixIcon = "🏷️";
+      }
+
+      let groupsData = [];
+      groupsSource.forEach(g => {
+        const stats = getGroupStats(g, showHidden);
+        const matchingMovies = stats.movies.filter(m => filteredIdSet.has(String(m.film_ID)));
+        const minLimit = 1;
+        if (matchingMovies.length >= minLimit) {
+          const sortedM = [...matchingMovies];
+          sortMoviesArray(sortedM, sort1, sort2);
+          const sameRes = buildSameMoviesSideBySideList(sortedM);
+          groupsData.push({
+            groupKey: stats.groupKey,
+            name: stats.name,
+            count: sameRes.movies.length,
+            movies: sameRes.movies,
+            secondaryIds: sameRes.secondaryIds
+          });
+        }
+      });
+
+      if (linkedGroupsSort === "alpha_asc") {
+        groupsData.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (linkedGroupsSort === "alpha_desc") {
+        groupsData.sort((a, b) => b.name.localeCompare(a.name));
+      } else if (linkedGroupsSort === "count_asc") {
+        groupsData.sort((a, b) => {
+          if (a.count !== b.count) return a.count - b.count;
+          return a.name.localeCompare(b.name);
+        });
+      } else if (linkedGroupsSort === "count_desc") {
+        groupsData.sort((a, b) => {
+          if (a.count !== b.count) return b.count - a.count;
+          return a.name.localeCompare(b.name);
+        });
+      }
+
+      let totalDisplayedMovies = 0;
+      const orderedIds = [];
+      const fragment = document.createDocumentFragment();
+
+      groupsData.forEach((grp, idx) => {
+        totalDisplayedMovies += grp.count;
+        grp.movies.forEach(m => orderedIds.push(String(m.film_ID)));
+
+        const sectionWrapper = document.createElement("div");
+        sectionWrapper.className = "group-section-wrapper";
+
+        const sectionHeader = document.createElement("div");
+        sectionHeader.className = "group-section-header";
+        sectionHeader.title = "Grubu aç/kapat (veya başlık alanına tıkla)";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.innerText = `${prefixIcon} ${grp.name} (${grp.count} Film)`;
+
+        const collapseIcon = document.createElement("span");
+        collapseIcon.className = "group-collapse-icon";
+        collapseIcon.innerText = "▼ Aç";
+
+        sectionHeader.appendChild(titleSpan);
+        sectionHeader.appendChild(collapseIcon);
+
+        const moviesContainer = document.createElement("div");
+        moviesContainer.className = "group-movies-container collapsed";
+        moviesContainer.id = `group-movies-${watchlistSelection}-${idx}`;
+        activeGroupedDataCache.set(moviesContainer.id, {
+          movies: grp.movies,
+          genreKey: (watchlistSelection === "genre_only") ? grp.groupKey : null,
+          secondaryIds: grp.secondaryIds || new Set(),
+          rendered: false
+        });
+
+        sectionHeader.addEventListener("click", () => {
+          const isCollapsed = moviesContainer.classList.toggle("collapsed");
+          collapseIcon.innerText = isCollapsed ? "▼ Aç" : "▲ Kapat";
+          if (!isCollapsed) {
+            const cached = activeGroupedDataCache.get(moviesContainer.id);
+            if (cached && !cached.rendered) {
+              cached.rendered = true;
+              if (viewMode === "table") {
+                moviesContainer.appendChild(buildArchiveTableElement(cached.movies, 0, true, cached.secondaryIds));
+                if (cached.genreKey) {
+                  const tblEl = moviesContainer.querySelector("table.archive-data-table tbody");
+                  if (tblEl) tblEl.appendChild(createTableAddGenreRow(cached.genreKey));
+                }
+              } else {
+                const gFrag = document.createDocumentFragment();
+                cached.movies.forEach((m, mIdx) => {
+                  const isSec = !!(cached.secondaryIds && cached.secondaryIds.has(String(m.film_ID)));
+                  gFrag.appendChild(createCardElement(m, mIdx + 1, isSec));
+                });
+                if (cached.genreKey) {
+                  gFrag.appendChild(createAddMovieToGenreCard(cached.genreKey));
+                }
+                moviesContainer.appendChild(gFrag);
+              }
+              applyPersistentHighlight();
+              syncCardRadioSelection(getCheckedRadioMovieId());
+            }
+          }
+          const allContainers = document.querySelectorAll(".group-movies-container");
+          const anyExpanded = Array.from(allContainers).some(c => !c.classList.contains("collapsed"));
+          toggleAllGroupsBtn.innerText = anyExpanded ? "📁 Tümünü Kapat" : "📂 Tümünü Aç";
+        });
+
+        sectionWrapper.appendChild(sectionHeader);
+        sectionWrapper.appendChild(moviesContainer);
+        fragment.appendChild(sectionWrapper);
+      });
+
+      container.appendChild(fragment);
+      activeOrderedMovieIds = orderedIds;
+      currentlyRenderedMovieIds = orderedIds;
+      document.getElementById("countDisplay").innerText = totalDisplayedMovies;
+      renderPaginationBars(totalDisplayedMovies);
+      saveStateToStorage();
+      applyPersistentHighlight();
+
+      if (shouldScrollToLastId) {
+        const lastIdVal = document.getElementById("lastIdInput").value.trim();
+        if (lastIdVal) scrollToMovie(lastIdVal, true);
+      }
       return;
     }
-    if (moviesContainer.children.length > 0) return;
 
-    const cached = activeGroupedDataCache.get(groupKey);
-    if (!cached) return;
+    toggleAllGroupsBtn.classList.remove("visible");
+
+    let ordered = [...filtered];
+    sortMoviesArray(ordered, sort1, sort2);
+    ordered = buildRelatedSideBySideList(ordered, sort1, sort2);
+    const sameRes = buildSameMoviesSideBySideList(ordered);
+    ordered = sameRes.movies;
+    const sameSecondaryIdsSet = sameRes.secondaryIds;
+
+    activeOrderedMovieIds = ordered.map(m => String(m.film_ID));
+    const totalCount = ordered.length;
+    document.getElementById("countDisplay").innerText = totalCount;
+
+    const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const startIdx = (currentPage - 1) * pageSize;
+    const pageMovies = ordered.slice(startIdx, startIdx + pageSize);
+    currentlyRenderedMovieIds = pageMovies.map(m => String(m.film_ID));
 
     if (viewMode === "table") {
-      moviesContainer.appendChild(
-        buildTableViewElement(
-          cached.grpInfo.movies,
-          cached.currentGeneralLastId,
-          cached.grpInfo.key,
-          0,
-          cached.isGenreView ? cached.grpInfo.key : null
-        )
-      );
-      return;
+      container.appendChild(buildArchiveTableElement(pageMovies, startIdx, false, sameSecondaryIdsSet));
+    } else {
+      const fragment = document.createDocumentFragment();
+      pageMovies.forEach((m, idx) => {
+        const isSec = sameSecondaryIdsSet.has(String(m.film_ID));
+        fragment.appendChild(createCardElement(m, startIdx + idx + 1, isSec));
+      });
+      container.appendChild(fragment);
     }
 
-    const frag = document.createDocumentFragment();
-    const totalInGroup = cached.grpInfo.movies.length;
-    cached.grpInfo.movies.forEach((movie, idx) => {
-      frag.appendChild(buildMovieCardElement(movie, cached.showHidden, cached.currentGeneralLastId, cached.grpInfo.key, idx + 1, totalInGroup));
-    });
-    if (cached.isGenreView) {
-      frag.appendChild(buildAddMovieToGenreCard(cached.grpInfo.key));
-    }
-    moviesContainer.appendChild(frag);
-  }
+    renderPaginationBars(totalCount);
+    saveStateToStorage();
+    applyPersistentHighlight();
+    syncCardRadioSelection(getCheckedRadioMovieId());
 
-  function renderMovies(forceSearch = false, preservePage = false) {
-    try {
-      saveStateToStorage();
-
-      if (!preservePage) {
-        currentPage = 1;
+    if (shouldScrollToLastId) {
+      const lastIdVal = document.getElementById("lastIdInput").value.trim();
+      if (lastIdVal) {
+        scrollToMovie(lastIdVal, true);
       }
-
-      const openGroupKeys = new Set();
-      document.querySelectorAll(".group-section-wrapper").forEach(wrapper => {
-        const moviesContainer = wrapper.querySelector(".group-movies-container");
-        if (moviesContainer && !moviesContainer.classList.contains("collapsed")) {
-          if (wrapper.dataset.groupKey) {
-            openGroupKeys.add(wrapper.dataset.groupKey);
-          }
-        }
-      });
-
-      const container = document.getElementById("movieGridContainer");
-      container.innerHTML = "";
-      activeGroupedDataCache.clear();
-
-      const searchVal = document.getElementById("searchInput").value.toLowerCase().trim();
-
-      const yrBounds = getRangeBoundsFromDiscreteSlider(document.getElementById("minYearRange"), document.getElementById("maxYearRange"), yearStepValues);
-      const durBounds = getRangeBoundsFromDiscreteSlider(document.getElementById("minDurationRange"), document.getElementById("maxDurationRange"), durationStepValues);
-      const imdbBounds = getRangeBoundsFromDiscreteSlider(document.getElementById("minImdbRange"), document.getElementById("maxImdbRange"), imdbStepValues);
-      const myScoreBounds = getRangeBoundsFromDiscreteSlider(document.getElementById("minMyScoreRange"), document.getElementById("maxMyScoreRange"), myScoreStepValues);
-
-      const sort1 = document.getElementById("sortSelect1").value;
-      const sort2 = document.getElementById("sortSelect2").value;
-
-      const watchlistSelection = document.getElementById("watchlistDropdown").value;
-      const showHidden = document.getElementById("showHiddenCheckbox").checked;
-
-      const linkedSortContainer = document.getElementById("linkedSortContainer");
-      const toggleAllBtn = document.getElementById("toggleAllGroupsBtn");
-
-      if ((watchlistSelection === "linked_only" || watchlistSelection === "remake_only" || watchlistSelection === "genre_only") && !activeRelationFilterSet) {
-        linkedSortContainer.classList.add("visible");
-        toggleAllBtn.classList.add("visible");
-      } else {
-        linkedSortContainer.classList.remove("visible");
-        toggleAllBtn.classList.remove("visible");
-      }
-
-      const isSearchActive = Boolean(searchVal && searchVal.length > 0);
-      const searchTerms = isSearchActive
-        ? searchVal.split("||").map(t => t.trim()).filter(t => t.length > 0)
-        : [];
-
-      function matchesBaseFilters(movie) {
-        const fid = String(movie.film_ID);
-
-        if (watchlistSelection === "list1" && !watchlist1State[fid]) return false;
-        if (watchlistSelection === "list2" && !watchlist2State[fid]) return false;
-        if (watchlistSelection === "list3" && !watchlist3State[fid]) return false;
-        if (watchlistSelection === "watched" && !watchedState[fid]) return false;
-        if (watchlistSelection === "glorious" && !gloriousState[fid]) return false;
-
-        if (watchlistSelection === "linked_only") {
-          const g = getSeriesGroupForMovie(fid);
-          if (!g) return false;
-          const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-          if (visibleG.length < 1) return false;
-        }
-
-        if (watchlistSelection === "remake_only") {
-          const g = getRemakeGroupForMovie(fid);
-          if (!g) return false;
-          const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-          if (visibleG.length < 1) return false;
-        }
-
-        if (watchlistSelection === "genre_only") {
-          const gs = getGenreGroupsForMovie(fid);
-          if (!gs || gs.length === 0) return false;
-          const hasVisible = gs.some(g => {
-            const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-            return visibleG.length >= 1;
-          });
-          if (!hasVisible) return false;
-        }
-
-        if (watchlistSelection === "no_genre") {
-          const gs = getGenreGroupsForMovie(fid);
-          if (gs && gs.length > 0) return false;
-        }
-
-        if (watchlistSelection === "no_imdb") {
-          if (movie.imdb_score !== null && movie.imdb_score !== undefined && String(movie.imdb_score).trim() !== "") {
-            return false;
-          }
-        }
-
-        if (watchlistSelection === "no_my_score") {
-          const uScRaw = myScoreState[fid];
-          if (uScRaw !== null && uScRaw !== undefined && String(uScRaw).trim() !== "" && !isNaN(parseFloat(uScRaw))) {
-            return false;
-          }
-        }
-
-        if (watchlistSelection === "no_poster") {
-          const hasPosterStr = movie.poster && typeof movie.poster === "string" && movie.poster.trim() !== "";
-          const isMissing = !hasPosterStr || missingPosters.has(fid);
-          if (!isMissing) return false;
-        }
-
-        if (selectedDomainsSet.size > 0) {
-          const mDomain = getDomain(movie.web_scraper_start_url);
-          if (!selectedDomainsSet.has(mDomain)) return false;
-        }
-
-        const mYr = getMovieYearValue(movie);
-        if (mYr < yrBounds.lowVal || mYr > yrBounds.highVal) return false;
-
-        if (selectedCountriesSet.size > 0) {
-          const movieCountries = (movie.country || "").split(",").map(c => c.trim()).filter(Boolean);
-          const hasMatchingCountry = movieCountries.some(c => selectedCountriesSet.has(c));
-          if (!hasMatchingCountry) return false;
-        }
-
-        const mDur = getMovieDurationValue(movie);
-        if (mDur < durBounds.lowVal || mDur > durBounds.highVal) return false;
-
-        const mImdb = getMovieImdbValue(movie);
-        if (mImdb < imdbBounds.lowVal || mImdb > imdbBounds.highVal) return false;
-
-        const uSc = getMovieMyScoreValue(fid);
-        if (uSc < myScoreBounds.lowVal || uSc > myScoreBounds.highVal) return false;
-
-        return true;
-      }
-
-      function matchesSearchTerms(movie) {
-        if (!isSearchActive || searchTerms.length === 0) return true;
-        const name = (movie.film_name || "").toLowerCase();
-        const summary = (movie.movie_summary || "").toLowerCase();
-        const actors = getActorsString(movie).toLowerCase();
-
-        let groupNameStr = "";
-        const sg = getSeriesGroupForMovie(movie.film_ID);
-        if (sg) groupNameStr += " " + getSeriesGroupName(sg).toLowerCase();
-        const rg = getRemakeGroupForMovie(movie.film_ID);
-        if (rg) groupNameStr += " " + getRemakeGroupName(rg).toLowerCase();
-        const ggs = getGenreGroupsForMovie(movie.film_ID);
-        ggs.forEach(gg => {
-          groupNameStr += " " + getGenreGroupName(gg).toLowerCase();
-        });
-
-        return searchTerms.some(term =>
-          name.includes(term) || summary.includes(term) || actors.includes(term) || groupNameStr.includes(term)
-        );
-      }
-
-      function matchesSidebarGenres(movie) {
-        if (!sidebarSelectedGenreKeys || sidebarSelectedGenreKeys.size === 0) return true;
-        const movieGenreKeys = getMovieGenreKeySet(movie.film_ID);
-        for (const reqKey of sidebarSelectedGenreKeys) {
-          if (!movieGenreKeys.has(reqKey)) {
-            return false;
-          }
-        }
-        return true;
-      }
-
-      let expandedLinkedIds = null;
-      if (!activeRelationFilterSet && isRelatedSideBySideMode) {
-        const baseMatchedIds = new Set();
-        allMovies.forEach(movie => {
-          const fid = String(movie.film_ID);
-          if (hiddenMoviesState[fid] && !showHidden) return;
-          if (!matchesBaseFilters(movie)) return;
-          if (!matchesSearchTerms(movie)) return;
-          baseMatchedIds.add(fid);
-        });
-
-        expandedLinkedIds = new Set(baseMatchedIds);
-
-        baseMatchedIds.forEach(fid => {
-          const sgrp = getSeriesGroupForMovie(fid);
-          if (sgrp) sgrp.slice(1).forEach(linkedId => {
-            if (showHidden || !hiddenMoviesState[linkedId]) expandedLinkedIds.add(String(linkedId));
-          });
-          const rgrp = getRemakeGroupForMovie(fid);
-          if (rgrp) rgrp.slice(1).forEach(linkedId => {
-            if (showHidden || !hiddenMoviesState[linkedId]) expandedLinkedIds.add(String(linkedId));
-          });
-        });
-      }
-
-      let filtered = allMovies.filter(movie => {
-        const fid = String(movie.film_ID);
-
-        if (hiddenMoviesState[fid] && !showHidden) {
-          return false;
-        }
-
-        if (activeRelationFilterSet) {
-          if (!activeRelationFilterSet.set.has(fid)) return false;
-          if (!matchesSearchTerms(movie)) return false;
-          if (!matchesSidebarGenres(movie)) return false;
-          return true;
-        }
-
-        if (expandedLinkedIds) {
-          if (!expandedLinkedIds.has(fid)) return false;
-          if (!matchesSidebarGenres(movie)) return false;
-          return true;
-        }
-
-        if (!matchesBaseFilters(movie)) return false;
-        if (!matchesSearchTerms(movie)) return false;
-        if (!matchesSidebarGenres(movie)) return false;
-
-        return true;
-      });
-
-      const genreSidebarCandidates = allMovies.filter(movie => {
-        const fid = String(movie.film_ID);
-        if (hiddenMoviesState[fid] && !showHidden) return false;
-        if (activeRelationFilterSet) {
-          if (!activeRelationFilterSet.set.has(fid)) return false;
-          return matchesSearchTerms(movie);
-        }
-        if (expandedLinkedIds) {
-          return expandedLinkedIds.has(fid);
-        }
-        if (!matchesBaseFilters(movie)) return false;
-        return matchesSearchTerms(movie);
-      });
-      renderSidebarGenreListbox(genreSidebarCandidates, showHidden);
-
-      if (sort1 !== "default" || sort2 !== "default") {
-        filtered.sort((a, b) => compareMoviesByCurrentSort(a, b, sort1, sort2));
-      }
-
-      if (!activeRelationFilterSet && isRelatedSideBySideMode) {
-        filtered = arrangeMoviesWithRelationsSideBySide(filtered, showHidden, sort1, sort2);
-      } else {
-        relatedSecondaryMovieIdsSet = new Set();
-      }
-
-      if (!activeRelationFilterSet && isSameMoviesSideBySideMode) {
-        filtered = arrangeSameMoviesSideBySide(filtered, sort1, sort2);
-      } else {
-        sameNameSecondaryMovieIdsSet = new Set();
-      }
-
-      activeOrderedMovieIds = filtered.map(m => String(m.film_ID));
-      renderPaginationBars(filtered.length);
-
-      let currentGeneralLastId = null;
-      try {
-        currentGeneralLastId = localStorage.getItem("last_clicked_movie_id") || null;
-      } catch (e) {}
-
-      const isGroupedLinkedView = ((watchlistSelection === "linked_only" || watchlistSelection === "remake_only" || watchlistSelection === "genre_only") && !activeRelationFilterSet);
-
-      if (isGroupedLinkedView) {
-        let groupsSource = null;
-        let getNameFn = null;
-        let groupType = null;
-
-        if (watchlistSelection === "linked_only") {
-          groupsSource = seriesMoviesGroupsState;
-          getNameFn = getSeriesGroupName;
-          groupType = "series";
-        } else if (watchlistSelection === "remake_only") {
-          groupsSource = remakeMoviesGroupsState;
-          getNameFn = getRemakeGroupName;
-          groupType = "remake";
-        } else {
-          groupsSource = genreMoviesGroupsState;
-          getNameFn = getGenreGroupName;
-          groupType = "genre";
-        }
-
-        const filteredIdSet = new Set(filtered.map(m => String(m.film_ID)));
-        const filteredMap = new Map(filtered.map(m => [String(m.film_ID), m]));
-
-        const groupedItems = [];
-        const usedIds = new Set();
-
-        groupsSource.forEach((group, gIdx) => {
-          if (!Array.isArray(group) || group.length === 0) return;
-          const gKey = group[0];
-          const groupMovieObjs = [];
-
-          group.slice(1).forEach(mId => {
-            const fid = String(mId);
-            if (filteredIdSet.has(fid)) {
-              groupMovieObjs.push(filteredMap.get(fid));
-              usedIds.add(fid);
-            }
-          });
-
-          if (groupMovieObjs.length >= 1) {
-            if (sort1 !== "default" || sort2 !== "default") {
-              groupMovieObjs.sort((a, b) => compareMoviesByCurrentSort(a, b, sort1, sort2));
-            }
-            const gName = getNameFn(group);
-            groupedItems.push({
-              key: gKey,
-              originalIndex: gIdx,
-              name: gName,
-              movies: groupMovieObjs
-            });
-          }
-        });
-
-        const groupSortVal = document.getElementById("linkedGroupsSortSelect").value;
-        if (groupSortVal === "alpha_asc") {
-          groupedItems.sort((a, b) => a.name.localeCompare(b.name, "tr"));
-        } else if (groupSortVal === "alpha_desc") {
-          groupedItems.sort((a, b) => b.name.localeCompare(a.name, "tr"));
-        } else if (groupSortVal === "default") {
-          groupedItems.sort((a, b) => a.originalIndex - b.originalIndex);
-        } else if (groupSortVal === "count_asc") {
-          groupedItems.sort((a, b) => {
-            if (a.movies.length !== b.movies.length) return a.movies.length - b.movies.length;
-            return a.name.localeCompare(b.name, "tr");
-          });
-        } else if (groupSortVal === "count_desc") {
-          groupedItems.sort((a, b) => {
-            if (a.movies.length !== b.movies.length) return b.movies.length - a.movies.length;
-            return a.name.localeCompare(b.name, "tr");
-          });
-        }
-
-        const totalGroupedMoviesCount = groupedItems.reduce((acc, g) => acc + g.movies.length, 0);
-        document.getElementById("countDisplay").innerText = totalGroupedMoviesCount;
-
-        if (groupedItems.length === 0) {
-          currentlyRenderedMovieIds = [];
-          container.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1 / -1; color:#888; font-style:italic; padding:40px 0;">Aradığınız kriterlere ve seçili listeye uygun film bulunamadı.</p>`;
-          return;
-        }
-
-        currentlyRenderedMovieIds = Array.from(usedIds);
-
-        const fragment = document.createDocumentFragment();
-        const isGenreView = (groupType === "genre");
-
-        groupedItems.forEach((grpInfo) => {
-          activeGroupedDataCache.set(grpInfo.key, {
-            grpInfo,
-            showHidden,
-            currentGeneralLastId,
-            isGenreView
-          });
-
-          const wrapper = document.createElement("div");
-          wrapper.className = "group-section-wrapper";
-          wrapper.dataset.groupKey = grpInfo.key;
-
-          const header = document.createElement("div");
-          header.className = "group-section-header";
-          header.title = "Grubu aç/kapat (Tüm grupları aç/kapat için üstteki butonu kullanın)";
-
-          const iconSpan = document.createElement("span");
-          iconSpan.className = "group-collapse-icon";
-
-          header.innerHTML = `<span>${escapeHtml(grpInfo.name)} (${grpInfo.movies.length} Film)</span>`;
-          header.appendChild(iconSpan);
-
-          const moviesContainer = document.createElement("div");
-          moviesContainer.className = "group-movies-container collapsed";
-
-          const shouldExpand = openGroupKeys.has(grpInfo.key);
-          if (shouldExpand) {
-            moviesContainer.classList.remove("collapsed");
-            iconSpan.innerText = "▼";
-            populateGroupMoviesContainer(moviesContainer, grpInfo.key, true);
-          } else {
-            moviesContainer.classList.add("collapsed");
-            iconSpan.innerText = "►";
-          }
-
-          header.addEventListener("click", () => {
-            const isNowCollapsed = moviesContainer.classList.toggle("collapsed");
-            iconSpan.innerText = isNowCollapsed ? "►" : "▼";
-            if (!isNowCollapsed) {
-              populateGroupMoviesContainer(moviesContainer, grpInfo.key, true);
-            } else {
-              populateGroupMoviesContainer(moviesContainer, grpInfo.key, false);
-            }
-          });
-
-          wrapper.appendChild(header);
-          wrapper.appendChild(moviesContainer);
-          fragment.appendChild(wrapper);
-        });
-
-        container.appendChild(fragment);
-        applyPersistentHighlight();
-        return;
-      }
-
-      document.getElementById("countDisplay").innerText = filtered.length;
-
-      if (filtered.length === 0) {
-        currentlyRenderedMovieIds = [];
-        container.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1 / -1; color:#888; font-style:italic; padding:40px 0;">Aradığınız kriterlere ve seçili listeye uygun film bulunamadı.</p>`;
-        return;
-      }
-
-      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-      if (currentPage > totalPages) currentPage = totalPages;
-      const startIdx = (currentPage - 1) * pageSize;
-      const pageMovies = filtered.slice(startIdx, startIdx + pageSize);
-
-      currentlyRenderedMovieIds = pageMovies.map(m => String(m.film_ID));
-
-      if (viewMode === "table") {
-        container.appendChild(buildTableViewElement(pageMovies, currentGeneralLastId, "", startIdx, null));
-      } else {
-        const fragment = document.createDocumentFragment();
-        pageMovies.forEach((movie, idx) => {
-          fragment.appendChild(buildMovieCardElement(movie, showHidden, currentGeneralLastId, "", startIdx + idx + 1, filtered.length));
-        });
-
-        container.appendChild(fragment);
-      }
-      applyPersistentHighlight();
-    } catch (err) {
-      console.error("renderMovies error:", err);
     }
   }
 
-  function applyCollapseAllState(shouldExpand) {
-    document.querySelectorAll(".group-section-wrapper").forEach(wrapper => {
-      const moviesContainer = wrapper.querySelector(".group-movies-container");
-      const iconSpan = wrapper.querySelector(".group-collapse-icon");
-      const groupKey = wrapper.dataset.groupKey;
-      if (moviesContainer) {
-        if (shouldExpand) {
-          moviesContainer.classList.remove("collapsed");
-          populateGroupMoviesContainer(moviesContainer, groupKey, true);
-        } else {
-          moviesContainer.classList.add("collapsed");
-          populateGroupMoviesContainer(moviesContainer, groupKey, false);
-        }
-      }
-      if (iconSpan) {
-        iconSpan.innerText = shouldExpand ? "▼" : "►";
+  function triggerSearch() {
+    renderMovies(false);
+  }
+
+  document.getElementById("searchBtn").addEventListener("click", triggerSearch);
+  document.getElementById("searchInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      triggerSearch();
+    }
+  });
+
+  const domainDropdownEl = document.getElementById("domainFilterDropdown");
+  const domainBtnEl = document.getElementById("domainFilterBtn");
+  const domainSearchEl = document.getElementById("domainFilterSearch");
+  const domainSelectAllBtn = document.getElementById("domainSelectAllBtn");
+  const domainClearAllBtn = document.getElementById("domainClearAllBtn");
+
+  const countryDropdownEl = document.getElementById("countryFilterDropdown");
+  const countryBtnEl = document.getElementById("countryFilterBtn");
+  const countrySearchEl = document.getElementById("countryFilterSearch");
+  const countrySelectAllBtn = document.getElementById("countrySelectAllBtn");
+  const countryClearAllBtn = document.getElementById("countryClearAllBtn");
+
+  if (domainBtnEl && domainDropdownEl) {
+    domainBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (countryDropdownEl) countryDropdownEl.classList.remove("open");
+      domainDropdownEl.classList.toggle("open");
+      if (domainDropdownEl.classList.contains("open") && domainSearchEl) {
+        domainSearchEl.value = "";
+        renderDomainMultiSelectOptions();
+        setTimeout(() => domainSearchEl.focus(), 50);
       }
     });
-    const toggleAllBtn = document.getElementById("toggleAllGroupsBtn");
-    if (toggleAllBtn) {
-      toggleAllBtn.innerText = shouldExpand ? "📁 Tümünü Kapat" : "📂 Tümünü Aç";
-      toggleAllBtn.dataset.expanded = shouldExpand ? "true" : "false";
-    }
+  }
+  if (domainSearchEl) {
+    domainSearchEl.addEventListener("input", renderDomainMultiSelectOptions);
+    domainSearchEl.addEventListener("click", (e) => e.stopPropagation());
+  }
+  if (domainSelectAllBtn) {
+    domainSelectAllBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const q = domainSearchEl ? domainSearchEl.value.toLowerCase().trim() : "";
+      const targets = q ? allAvailableDomains.filter(d => d.toLowerCase().includes(q)) : allAvailableDomains;
+      targets.forEach(d => selectedDomainsSet.add(d));
+      updateDomainMultiSelectUI();
+      renderMovies(false);
+    });
+  }
+  if (domainClearAllBtn) {
+    domainClearAllBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectedDomainsSet.clear();
+      updateDomainMultiSelectUI();
+      renderMovies(false);
+    });
   }
 
-  function resetAllFiltersExceptSorting() {
-    document.getElementById("searchInput").value = "";
-    setSelectedDomains([]);
-    setSelectedCountries([]);
-    resetSliderRangesToFull();
-    sidebarSelectedGenreKeys.clear();
-    document.getElementById("watchlistDropdown").value = "all";
-    document.getElementById("linkedGroupsSortSelect").value = "default";
-    document.getElementById("showHiddenCheckbox").checked = false;
-    document.getElementById("recentMoviesDropdown").value = "";
+  if (countryBtnEl && countryDropdownEl) {
+    countryBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (domainDropdownEl) domainDropdownEl.classList.remove("open");
+      countryDropdownEl.classList.toggle("open");
+      if (countryDropdownEl.classList.contains("open") && countrySearchEl) {
+        countrySearchEl.value = "";
+        renderCountryMultiSelectOptions();
+        setTimeout(() => countrySearchEl.focus(), 50);
+      }
+    });
+  }
+  if (countrySearchEl) {
+    countrySearchEl.addEventListener("input", renderCountryMultiSelectOptions);
+    countrySearchEl.addEventListener("click", (e) => e.stopPropagation());
+  }
+  if (countrySelectAllBtn) {
+    countrySelectAllBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const q = countrySearchEl ? countrySearchEl.value.toLowerCase().trim() : "";
+      const targets = q ? allAvailableCountries.filter(c => c.toLowerCase().includes(q)) : allAvailableCountries;
+      targets.forEach(c => selectedCountriesSet.add(c));
+      updateCountryMultiSelectUI();
+      renderMovies(false);
+    });
+  }
+  if (countryClearAllBtn) {
+    countryClearAllBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectedCountriesSet.clear();
+      updateCountryMultiSelectUI();
+      renderMovies(false);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (domainDropdownEl && !domainDropdownEl.contains(e.target)) {
+      domainDropdownEl.classList.remove("open");
+    }
+    if (countryDropdownEl && !countryDropdownEl.contains(e.target)) {
+      countryDropdownEl.classList.remove("open");
+    }
+  });
+
+  function onYearRangeInput() {
+    updateYearSliderLabel();
+    renderMovies(false);
+  }
+  document.getElementById("minYearRange").addEventListener("input", onYearRangeInput);
+  document.getElementById("maxYearRange").addEventListener("input", onYearRangeInput);
+
+  function onDurationRangeInput() {
+    updateDurationSliderLabel();
+    renderMovies(false);
+  }
+  document.getElementById("minDurationRange").addEventListener("input", onDurationRangeInput);
+  document.getElementById("maxDurationRange").addEventListener("input", onDurationRangeInput);
+
+  function onImdbRangeInput() {
+    updateImdbSliderLabel();
+    renderMovies(false);
+  }
+  document.getElementById("minImdbRange").addEventListener("input", onImdbRangeInput);
+  document.getElementById("maxImdbRange").addEventListener("input", onImdbRangeInput);
+
+  function onMyScoreRangeInput() {
+    updateMyScoreSliderLabel();
+    renderMovies(false);
+  }
+  document.getElementById("minMyScoreRange").addEventListener("input", onMyScoreRangeInput);
+  document.getElementById("maxMyScoreRange").addEventListener("input", onMyScoreRangeInput);
+
+  document.getElementById("sortSelect1").addEventListener("change", () => renderMovies(false));
+  document.getElementById("sortSelect2").addEventListener("change", () => renderMovies(false));
+  document.getElementById("watchlistDropdown").addEventListener("change", () => {
     activeRelationFilterSet = null;
     updateRelationBanner();
     renderMovies(false);
+  });
+  document.getElementById("linkedGroupsSortSelect").addEventListener("change", () => renderMovies(false));
+  document.getElementById("showHiddenCheckbox").addEventListener("change", () => {
+    renderRecentDropdown();
+    if (sidebarMode === "genre_add") {
+      renderSidebar4ColGenreList(sidebarGenreFocusedKey);
+    }
+    renderMovies(false);
+  });
+
+  const multiSelectCbEl = document.getElementById("multiSelectCheckbox");
+  if (multiSelectCbEl) {
+    multiSelectCbEl.addEventListener("change", updateMultiSelectUI);
+    updateMultiSelectUI();
+  }
+
+  document.getElementById("toggleRelatedSideBySideBtn").addEventListener("click", toggleRelatedSideBySide);
+  document.getElementById("toggleSameMoviesSideBySideBtn").addEventListener("click", toggleSameMoviesSideBySide);
+
+  const viewModeSelectEl = document.getElementById("viewModeSelect");
+  if (viewModeSelectEl) {
+    viewModeSelectEl.addEventListener("change", (e) => {
+      setViewMode(e.target.value);
+    });
+  }
+
+  document.getElementById("toggleAllGroupsBtn").addEventListener("click", toggleAllGroupsAccordion);
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+  document.getElementById("clearRelationBtn").addEventListener("click", clearRelationFilter);
+
+  document.getElementById("domainManageBtn").addEventListener("click", openDomainRulesPopup);
+  document.getElementById("toggleFilmSearchSidebarBtn").addEventListener("click", () => {
+    setSidebarMode(sidebarMode === "filter" ? null : "filter");
+  });
+  document.getElementById("toggleGenreAddSidebarBtn").addEventListener("click", () => {
+    if (sidebarMode === "genre_add") {
+      setSidebarMode(null);
+    } else {
+      if (viewMode === "simple" || viewMode === "table") {
+        setViewMode("complex");
+      }
+      setSidebarMode("genre_add");
+    }
+  });
+  document.getElementById("closeFilmSearchSidebarBtn").addEventListener("click", () => {
+    setSidebarMode(null);
+  });
+  document.getElementById("sidebarCancelGenreAddBtn").addEventListener("click", () => {
+    setSidebarMode(null);
+  });
+  document.getElementById("sidebarConfirmGenreAddBtn").addEventListener("click", confirmSidebarGenreAdd);
+
+  document.getElementById("sidebarFilterGenreSearch").addEventListener("input", () => {
+    renderMovies(false, true);
+  });
+  document.getElementById("sidebarFilterSelectAllBtn").addEventListener("click", () => {
+    isSidebarExcludeMode = true;
+    isSidebarFilterOrMode = false;
+    sidebarSelectedGenreKeys.clear();
+    sidebarExcludedGenreKeys.clear();
+    lastVisibleSidebarFilterKeys.forEach(k => sidebarSelectedGenreKeys.add(k));
+    renderMovies(false, true);
+  });
+  document.getElementById("sidebarFilterClearAllBtn").addEventListener("click", () => {
+    isSidebarExcludeMode = false;
+    isSidebarFilterOrMode = false;
+    sidebarExcludedGenreKeys.clear();
+    sidebarSelectedGenreKeys.clear();
+    renderMovies(false, true);
+  });
+
+  document.getElementById("sidebarGenreSearchInput").addEventListener("input", () => renderSidebar4ColGenreList(sidebarGenreFocusedKey));
+  document.getElementById("sidebarGenreSortSelect").addEventListener("change", () => renderSidebar4ColGenreList(sidebarGenreFocusedKey));
+  document.getElementById("sidebarCreateGenreBtn").addEventListener("click", createNewGenreInSidebar);
+  document.getElementById("sidebarNewGenreInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      createNewGenreInSidebar();
+    }
+  });
+  document.getElementById("sidebarRenameGenreBtn").addEventListener("click", renameFocusedGenreInSidebar);
+  document.getElementById("sidebarRenameGenreInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      renameFocusedGenreInSidebar();
+    }
+  });
+
+  document.getElementById("exportDataBtn").addEventListener("click", exportUserData);
+  document.getElementById("importDataBtn").addEventListener("click", () => {
+    document.getElementById("importFileInput").click();
+  });
+  document.getElementById("importFileInput").addEventListener("change", function(e) {
+    if (e.target.files && e.target.files.length > 0) {
+      importUserData(e.target.files[0]);
+      e.target.value = "";
+    }
+  });
+
+  document.getElementById("recentMoviesDropdown").addEventListener("change", function() {
+    const chosenId = this.value;
+    if (!chosenId) return;
+    currentPage = 1;
+    document.getElementById("watchlistDropdown").value = "all";
+    activeRelationFilterSet = null;
+    updateRelationBanner();
+    document.getElementById("lastIdInput").value = chosenId;
+    syncCardRadioSelection(chosenId);
+    persistentHighlightedMovieId = chosenId;
+    applyPersistentHighlight();
+    copyMovieWebpFilename(chosenId);
+    saveStateToStorage();
+    const posIdx = activeOrderedMovieIds.indexOf(String(chosenId));
+    if (posIdx !== -1) {
+      currentPage = Math.floor(posIdx / pageSize) + 1;
+    }
+    renderMovies(false, true);
+    scrollToMovie(chosenId, true);
+    this.value = "";
+  });
+
+  document.getElementById("goBtn").addEventListener("click", function() {
+    const val = document.getElementById("lastIdInput").value.trim();
+    if (!val) return;
+    localStorage.setItem("last_clicked_movie_id", val);
+    syncCardRadioSelection(val);
+    persistentHighlightedMovieId = val;
+    applyPersistentHighlight();
+    copyMovieWebpFilename(val);
+    saveStateToStorage();
     if (sidebarMode === "genre_add") {
       loadMovieGenresIntoSidebar();
     }
+    const posIdx = activeOrderedMovieIds.indexOf(String(val));
+    if (posIdx !== -1) {
+      currentPage = Math.floor(posIdx / pageSize) + 1;
+    }
+    renderMovies(false, true);
+    scrollToMovie(val, true);
+  });
+
+  document.getElementById("lastIdInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      document.getElementById("goBtn").click();
+    }
+  });
+
+  const pageSizeInputEl = document.getElementById("pageSizeInput");
+  if (pageSizeInputEl) {
+    pageSizeInputEl.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const parsed = parseInt(this.value, 10);
+        if (!isNaN(parsed) && parsed >= 1) {
+          pageSize = parsed;
+          this.value = String(pageSize);
+          currentPage = 1;
+          renderMovies(false, true);
+        } else {
+          this.value = String(pageSize);
+        }
+      }
+    });
+    pageSizeInputEl.addEventListener("blur", function() {
+      const parsed = parseInt(this.value, 10);
+      if (!isNaN(parsed) && parsed >= 1) {
+        pageSize = parsed;
+        this.value = String(pageSize);
+      } else {
+        this.value = String(pageSize);
+      }
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const tooltipEl = document.createElement("div");
-    tooltipEl.id = "posterHoverTooltip";
-    tooltipEl.className = "poster-hover-tooltip";
-    tooltipEl.innerHTML = `<img id="posterHoverTooltipImg" src="" alt="Afiş Önizleme">`;
-    document.body.appendChild(tooltipEl);
+  document.getElementById("groupSearchInput").addEventListener("input", () => filterAndSortGroupSelectDropdown());
+  document.getElementById("groupPopupSortSelect").addEventListener("change", () => filterAndSortGroupSelectDropdown());
+  document.getElementById("createNewGroupInPopupBtn").addEventListener("click", createNewGroupFromPopup);
+  document.getElementById("newGroupInPopupInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      createNewGroupFromPopup();
+    }
+  });
+  document.getElementById("renameGroupInPopupBtn").addEventListener("click", renameSelectedGroupInPopup);
+  document.getElementById("renameGroupInPopupInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      renameSelectedGroupInPopup();
+    }
+  });
+  document.getElementById("closeGroupSelectModalBtn").addEventListener("click", closeGroupSelectPopup);
+  document.getElementById("confirmGroupSelectBtn").addEventListener("click", confirmGroupSelect);
 
-    const summaryTipEl = document.createElement("div");
-    summaryTipEl.id = "summaryHoverTooltip";
-    summaryTipEl.className = "summary-hover-tooltip";
-    document.body.appendChild(summaryTipEl);
+  document.getElementById("bulkSearchInput").addEventListener("input", renderBulkAddMoviesGrid);
+  document.getElementById("bulkDomainFilter").addEventListener("change", renderBulkAddMoviesGrid);
+  document.getElementById("bulkMinYear").addEventListener("input", renderBulkAddMoviesGrid);
+  document.getElementById("bulkMaxYear").addEventListener("input", renderBulkAddMoviesGrid);
+  document.getElementById("bulkMinImdb").addEventListener("input", renderBulkAddMoviesGrid);
+  document.getElementById("bulkMaxImdb").addEventListener("input", renderBulkAddMoviesGrid);
+  document.getElementById("bulkSortSelect").addEventListener("change", renderBulkAddMoviesGrid);
+  document.getElementById("bulkShowHiddenCheckbox").addEventListener("change", renderBulkAddMoviesGrid);
+  document.getElementById("bulkResetFiltersBtn").addEventListener("click", () => {
+    document.getElementById("bulkSearchInput").value = "";
+    document.getElementById("bulkDomainFilter").value = "";
+    document.getElementById("bulkMinYear").value = "";
+    document.getElementById("bulkMaxYear").value = "";
+    document.getElementById("bulkMinImdb").value = "";
+    document.getElementById("bulkMaxImdb").value = "";
+    document.getElementById("bulkSortSelect").value = "default";
+    document.getElementById("bulkShowHiddenCheckbox").checked = false;
+    renderBulkAddMoviesGrid();
+  });
+  document.getElementById("closeBulkAddModalBtn").addEventListener("click", closeBulkAddMoviesToGenrePopup);
+  document.getElementById("confirmBulkAddBtn").addEventListener("click", confirmBulkAddMoviesToGenre);
 
+  window.addEventListener("DOMContentLoaded", () => {
     initFilters();
-    setTimeout(startBackgroundPosterScan, 300);
-    syncSimpleViewControlsPlacement();
-    updateMultiSelectUI();
-    applyRelatedSideBySideUI();
-
-    document.getElementById("domainManageBtn").addEventListener("click", openDomainRulesPopup);
-
-    document.getElementById("toggleFilmSearchSidebarBtn").addEventListener("click", () => {
-      setSidebarMode(sidebarMode === "filter" ? null : "filter");
-    });
-
-    document.getElementById("toggleGenreAddSidebarBtn").addEventListener("click", () => {
-      setSidebarMode(sidebarMode === "genre_add" ? null : "genre_add");
-    });
-
-    document.getElementById("closeFilmSearchSidebarBtn").addEventListener("click", () => {
-      setSidebarMode(null);
-    });
-
-    document.getElementById("sidebarCancelGenreAddBtn").addEventListener("click", () => {
-      setSidebarMode(null);
-    });
-
-    document.getElementById("sidebarGenreSearchInput").addEventListener("input", () => {
-      renderSidebar4ColGenreList(sidebarGenreFocusedKey);
-    });
-
-    document.getElementById("sidebarGenreSortSelect").addEventListener("change", () => {
-      renderSidebar4ColGenreList(sidebarGenreFocusedKey);
-    });
-
-    document.getElementById("sidebarCreateGenreBtn").addEventListener("click", createNewGenreInSidebar);
-    document.getElementById("sidebarNewGenreInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        createNewGenreInSidebar();
-      }
-    });
-
-    document.getElementById("sidebarRenameGenreBtn").addEventListener("click", renameFocusedGenreInSidebar);
-    document.getElementById("sidebarRenameGenreInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        renameFocusedGenreInSidebar();
-      }
-    });
-
-    document.getElementById("sidebarConfirmGenreAddBtn").addEventListener("click", confirmSidebarGenreAdd);
-
-    document.getElementById("toggleRelatedSideBySideBtn").addEventListener("click", toggleRelatedSideBySide);
-    const toggleSameBtn = document.getElementById("toggleSameMoviesSideBySideBtn");
-    if (toggleSameBtn) {
-      toggleSameBtn.addEventListener("click", toggleSameMoviesSideBySide);
-    }
-    const viewModeSel = document.getElementById("viewModeSelect");
-    if (viewModeSel) {
-      viewModeSel.value = viewMode;
-      viewModeSel.addEventListener("change", (e) => setViewMode(e.target.value));
-    }
-    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFiltersExceptSorting);
-
-    const pageSizeInp = document.getElementById("pageSizeInput");
-    function applyPageSizeFromInput() {
-      const nextSize = parseInt(pageSizeInp.value, 10);
-      if (!isNaN(nextSize) && nextSize >= 1) {
-        pageSizeInp.value = String(nextSize);
-        if (nextSize !== pageSize) {
-          pageSize = nextSize;
-          currentPage = 1;
-          renderMovies(false);
-        } else {
-          saveStateToStorage();
-        }
-      } else {
-        pageSizeInp.value = String(pageSize);
-      }
-    }
-    pageSizeInp.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        applyPageSizeFromInput();
-      }
-    });
-    pageSizeInp.addEventListener("blur", () => {
-      pageSizeInp.value = String(pageSize);
-    });
-
-    document.getElementById("searchInput").addEventListener("input", () => renderMovies(false));
-    document.getElementById("searchInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") renderMovies(true);
-    });
-    document.getElementById("searchBtn").addEventListener("click", () => renderMovies(true));
-
-    const domainDd = document.getElementById("domainFilterDropdown");
-    const domainBtn = document.getElementById("domainFilterBtn");
-    const domainSearch = document.getElementById("domainFilterSearch");
-    const domainSelectAllBtn = document.getElementById("domainSelectAllBtn");
-    const domainClearAllBtn = document.getElementById("domainClearAllBtn");
-
-    if (domainBtn && domainDd) {
-      domainBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.querySelectorAll(".multi-select-dropdown.open").forEach(el => {
-          if (el !== domainDd) el.classList.remove("open");
-        });
-        const isOpen = domainDd.classList.toggle("open");
-        if (isOpen && domainSearch) {
-          domainSearch.value = "";
-          renderDomainMultiSelectOptions();
-          setTimeout(() => domainSearch.focus(), 50);
-        }
-      });
-    }
-    if (domainSearch) {
-      domainSearch.addEventListener("input", () => renderDomainMultiSelectOptions());
-      domainSearch.addEventListener("click", (e) => e.stopPropagation());
-    }
-    if (domainSelectAllBtn) {
-      domainSelectAllBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const q = domainSearch ? domainSearch.value.toLowerCase().trim() : "";
-        const targetList = q ? allAvailableDomains.filter(d => d.toLowerCase().includes(q)) : allAvailableDomains;
-        targetList.forEach(d => selectedDomainsSet.add(d));
-        updateDomainMultiSelectUI();
-        renderMovies(false);
-      });
-    }
-    if (domainClearAllBtn) {
-      domainClearAllBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectedDomainsSet.clear();
-        updateDomainMultiSelectUI();
-        renderMovies(false);
-      });
-    }
-
-    const countryDd = document.getElementById("countryFilterDropdown");
-    const countryBtn = document.getElementById("countryFilterBtn");
-    const countrySearch = document.getElementById("countryFilterSearch");
-    const countrySelectAllBtn = document.getElementById("countrySelectAllBtn");
-    const countryClearAllBtn = document.getElementById("countryClearAllBtn");
-
-    if (countryBtn && countryDd) {
-      countryBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.querySelectorAll(".multi-select-dropdown.open").forEach(el => {
-          if (el !== countryDd) el.classList.remove("open");
-        });
-        const isOpen = countryDd.classList.toggle("open");
-        if (isOpen && countrySearch) {
-          countrySearch.value = "";
-          renderCountryMultiSelectOptions();
-          setTimeout(() => countrySearch.focus(), 50);
-        }
-      });
-    }
-    if (countrySearch) {
-      countrySearch.addEventListener("input", () => renderCountryMultiSelectOptions());
-      countrySearch.addEventListener("click", (e) => e.stopPropagation());
-    }
-    if (countrySelectAllBtn) {
-      countrySelectAllBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const q = countrySearch ? countrySearch.value.toLowerCase().trim() : "";
-        const targetList = q ? allAvailableCountries.filter(c => c.toLowerCase().includes(q)) : allAvailableCountries;
-        targetList.forEach(c => selectedCountriesSet.add(c));
-        updateCountryMultiSelectUI();
-        renderMovies(false);
-      });
-    }
-    if (countryClearAllBtn) {
-      countryClearAllBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectedCountriesSet.clear();
-        updateCountryMultiSelectUI();
-        renderMovies(false);
-      });
-    }
-
-    document.addEventListener("click", (e) => {
-      document.querySelectorAll(".multi-select-dropdown.open").forEach(dd => {
-        if (!dd.contains(e.target)) {
-          dd.classList.remove("open");
-        }
-      });
-    });
-
-    document.getElementById("minYearRange").addEventListener("input", () => {
-      updateYearSliderLabel();
-      renderMovies(false);
-    });
-    document.getElementById("maxYearRange").addEventListener("input", () => {
-      updateYearSliderLabel();
-      renderMovies(false);
-    });
-
-    document.getElementById("minDurationRange").addEventListener("input", () => {
-      updateDurationSliderLabel();
-      renderMovies(false);
-    });
-    document.getElementById("maxDurationRange").addEventListener("input", () => {
-      updateDurationSliderLabel();
-      renderMovies(false);
-    });
-
-    document.getElementById("minImdbRange").addEventListener("input", () => {
-      updateImdbSliderLabel();
-      renderMovies(false);
-    });
-    document.getElementById("maxImdbRange").addEventListener("input", () => {
-      updateImdbSliderLabel();
-      renderMovies(false);
-    });
-
-    document.getElementById("minMyScoreRange").addEventListener("input", () => {
-      updateMyScoreSliderLabel();
-      renderMovies(false);
-    });
-    document.getElementById("maxMyScoreRange").addEventListener("input", () => {
-      updateMyScoreSliderLabel();
-      renderMovies(false);
-    });
-
-    document.getElementById("sortSelect1").addEventListener("change", () => renderMovies(false));
-    document.getElementById("sortSelect2").addEventListener("change", () => renderMovies(false));
-    document.getElementById("watchlistDropdown").addEventListener("change", (e) => {
-      if (e.target.value === "no_poster" && !isBgScanStarted) {
-        startBackgroundPosterScan();
-      }
-      renderMovies(false);
-    });
-    document.getElementById("linkedGroupsSortSelect").addEventListener("change", () => renderMovies(false));
-    document.getElementById("showHiddenCheckbox").addEventListener("change", () => {
-      renderRecentDropdown();
-      updateRelationBanner();
-      renderMovies(false);
-      if (sidebarMode === "genre_add") {
-        renderSidebar4ColGenreList(sidebarGenreFocusedKey);
-      }
-    });
-    document.getElementById("multiSelectCheckbox").addEventListener("change", () => {
-      updateMultiSelectUI();
-    });
-
-    document.getElementById("recentMoviesDropdown").addEventListener("change", (e) => {
-      const selectedId = e.target.value;
-      if (!selectedId) return;
-
-      document.getElementById("searchInput").value = "";
-      setSelectedDomains([]);
-      setSelectedCountries([]);
-      resetSliderRangesToFull();
-      sidebarSelectedGenreKeys.clear();
-      document.getElementById("watchlistDropdown").value = "all";
-      activeRelationFilterSet = null;
-      updateRelationBanner();
-
-      if (hiddenMoviesState[selectedId] && !document.getElementById("showHiddenCheckbox").checked) {
-        document.getElementById("showHiddenCheckbox").checked = true;
-      }
-
-      document.getElementById("lastIdInput").value = selectedId;
-      try {
-        localStorage.setItem("last_clicked_movie_id", selectedId);
-        saveStateToStorage();
-      } catch (err) {}
-
-      renderMovies(false, true);
-      const idxInList = activeOrderedMovieIds.indexOf(String(selectedId));
-      if (idxInList !== -1) {
-        const targetPage = Math.floor(idxInList / pageSize) + 1;
-        if (targetPage !== currentPage) {
-          currentPage = targetPage;
-          renderMovies(false, true);
-        }
-      }
-      if (sidebarMode === "genre_add") {
-        loadMovieGenresIntoSidebar();
-      }
-      requestAnimationFrame(() => {
-        scrollToMovie(selectedId, true);
-      });
-      e.target.value = "";
-    });
-
-    document.getElementById("toggleAllGroupsBtn").addEventListener("click", function() {
-      const isCurrentlyExpanded = this.dataset.expanded === "true";
-      applyCollapseAllState(!isCurrentlyExpanded);
-    });
-
-    document.getElementById("goBtn").addEventListener("click", executeGoToId);
-    document.getElementById("lastIdInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") executeGoToId();
-    });
-
-    document.getElementById("clearRelationBtn").addEventListener("click", clearRelationFilter);
-    document.getElementById("exportDataBtn").addEventListener("click", exportUserData);
-    const importFileInput = document.getElementById("importFileInput");
-    document.getElementById("importDataBtn").addEventListener("click", () => importFileInput.click());
-    importFileInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) {
-        importUserData(e.target.files[0]);
-        e.target.value = "";
-      }
-    });
-
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".group-popup-trigger");
-      if (btn) {
-        const type = btn.dataset.type;
-        const mId = btn.dataset.movieId;
-        if (type && mId) {
-          openGroupSelectPopup(mId, type);
-        }
-      }
-    });
-
-    document.getElementById("groupSearchInput").addEventListener("input", () => filterAndSortGroupSelectDropdown());
-    document.getElementById("groupPopupSortSelect").addEventListener("change", () => filterAndSortGroupSelectDropdown());
-    document.getElementById("createNewGroupInPopupBtn").addEventListener("click", createNewGroupFromPopup);
-    document.getElementById("newGroupInPopupInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        createNewGroupFromPopup();
-      }
-    });
-    document.getElementById("renameGroupInPopupBtn").addEventListener("click", renameSelectedGroupInPopup);
-    document.getElementById("renameGroupInPopupInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        renameSelectedGroupInPopup();
-      }
-    });
-    document.getElementById("closeGroupSelectModalBtn").addEventListener("click", closeGroupSelectPopup);
-    document.getElementById("confirmGroupSelectBtn").addEventListener("click", confirmGroupSelect);
-
-    document.getElementById("closeBulkAddModalBtn").addEventListener("click", closeBulkAddMoviesToGenrePopup);
-    document.getElementById("confirmBulkAddBtn").addEventListener("click", confirmBulkAddMoviesToGenre);
-    document.getElementById("bulkSearchInput").addEventListener("input", renderBulkAddMoviesGrid);
-    document.getElementById("bulkDomainFilter").addEventListener("change", renderBulkAddMoviesGrid);
-    document.getElementById("bulkMinYear").addEventListener("input", renderBulkAddMoviesGrid);
-    document.getElementById("bulkMaxYear").addEventListener("input", renderBulkAddMoviesGrid);
-    document.getElementById("bulkMinImdb").addEventListener("input", renderBulkAddMoviesGrid);
-    document.getElementById("bulkMaxImdb").addEventListener("input", renderBulkAddMoviesGrid);
-    document.getElementById("bulkSortSelect").addEventListener("change", renderBulkAddMoviesGrid);
-    document.getElementById("bulkShowHiddenCheckbox").addEventListener("change", renderBulkAddMoviesGrid);
-    document.getElementById("bulkResetFiltersBtn").addEventListener("click", () => {
-      document.getElementById("bulkSearchInput").value = "";
-      document.getElementById("bulkDomainFilter").value = "";
-      document.getElementById("bulkMinYear").value = "";
-      document.getElementById("bulkMaxYear").value = "";
-      document.getElementById("bulkMinImdb").value = "";
-      document.getElementById("bulkMaxImdb").value = "";
-      document.getElementById("bulkSortSelect").value = "imdb_desc";
-      document.getElementById("bulkShowHiddenCheckbox").checked = false;
-      renderBulkAddMoviesGrid();
-    });
+    startBackgroundPosterScan();
   });
 </script>
+
+<div id="posterHoverTooltip" class="poster-hover-tooltip">
+  <img id="posterHoverTooltipImg" src="" alt="Afiş Önizleme">
+</div>
+<div id="summaryHoverTooltip" class="summary-hover-tooltip"></div>
+
 </body>
 </html>
 '''
 
-    final_html = html_template.replace("__MOVIES_JSON_PLACEHOLDER__", "__MOVIES_JSON_HERE__")
-    final_html = final_html.replace("__COUNT_PLACEHOLDER__", str(len(details_js_list)))
-
-    movies_json_for_html = []
-    for item in details_js_list:
-        movies_json_for_html.append({
-            "film_ID": item.get("film_ID"),
-            "web_scraper_start_url": item.get("web_scraper_start_url"),
-            "film_name": item.get("film_name"),
-            "imdb_score": item.get("imdb_score"),
-            "duration_mins": item.get("duration_mins"),
-            "year": item.get("year"),
-            "movie_summary": item.get("movie_summary"),
-            "country": item.get("country"),
-            "poster": item.get("poster"),
-            "actor1": item.get("actor1"),
-            "actor2": item.get("actor2"),
-            "actor3": item.get("actor3"),
-            "actor4": item.get("actor4"),
-            "actor5": item.get("actor5"),
-            "actor6": item.get("actor6"),
-            "actor7": item.get("actor7")
-        })
-
+    movies_json_str = json.dumps(details_js_list, ensure_ascii=False)
     import urllib.parse
-    encoded_movies_json = urllib.parse.quote(json.dumps(movies_json_for_html, ensure_ascii=False))
-    final_html = final_html.replace("__MOVIES_JSON_HERE__", encoded_movies_json)
+    encoded_movies = urllib.parse.quote(movies_json_str)
 
-    output_py_line = "    html_content = " + json.dumps(final_html, ensure_ascii=False) + "\n"
+    html_content = html_template.replace("__MOVIES_JSON_PLACEHOLDER__", encoded_movies)
+    html_content = html_content.replace("__COUNT_PLACEHOLDER__", str(len(details_js_list)))
+
     with open(input_prev_html, "w", encoding="utf-8") as f:
-        f.write(final_html)
-
+        f.write(html_content)
 
     print(f" -> '{input_prev_html}' başarıyla oluşturuldu! Toplam film sayısı: {len(details_js_list)}")
     print("=" * 65)

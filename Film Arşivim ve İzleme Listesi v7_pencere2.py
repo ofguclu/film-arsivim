@@ -1,7 +1,13 @@
 #PENCERE 2
 
 # Her yedeklemede güncelleyin
-SURUM_NOTU = "Aynı filmler yanyana seçeneği eklendi"
+SURUM_NOTU = \
+"""Film Ara sidebarı 2 kolon yapıldı. Tümünü Seç ve Temizle butonları eklendi.
+
+Ama domain adı gene dik gelmeye başladı
+Tür adları renklendi (ben istemediğim halde)
+Başka sürpriz varmı, bilmiyorum :)
+"""
 
 #kaydet ve 30 sn bekle
 import time
