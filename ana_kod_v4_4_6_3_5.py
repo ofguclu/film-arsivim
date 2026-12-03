@@ -165,7 +165,7 @@ def main():
   body { background-color: var(--bg-color); color: var(--text-color); font-family: Arial, sans-serif; margin: 0; padding: 20px; overflow-x: clip; transition: background-color 0.2s ease, padding-right 0.22s ease; }
   body:not(.simple-view):not(.multi-select-page-bg) { background-color: #383838; }
   body.multi-select-page-bg { background-color: #199e46; }
-  body.sidebar-open-filter { padding-right: 310px; }
+  body.sidebar-open-filter, body.sidebar-open-exclude { padding-right: 310px; }
   body.sidebar-open-genre-add { padding-right: 700px; }
 
   input[type="number"] {
@@ -223,6 +223,8 @@ def main():
   .btn-go { padding: 3px 8px; background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; line-height: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
   .btn-go:hover { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
   .btn-go.is-open, .btn-go.is-simple, .btn-go.is-side-by-side { background: #10b981; color: #052e16; border-color: #6ee7b7; }
+  .btn-go.is-exclude-active { background: #10b981; color: #052e16; border-color: #6ee7b7; }
+  .btn-go.is-exclude-active:hover { background: #059669; color: #ffffff; border-color: #34d399; }
 
   .right-sidebar-panel {
     display: none;
@@ -307,6 +309,12 @@ def main():
     background: #10b981;
     border-color: #34d399;
     color: #052e16;
+    font-weight: bold;
+  }
+  .sidebar-genre-item.excluded-row {
+    background: #991b1b;
+    border-color: #ef4444;
+    color: #ffffff;
     font-weight: bold;
   }
   .sidebar-genre-item input[type="checkbox"] {
@@ -1922,6 +1930,7 @@ body.simple-view .simple-vertical-domain {
     <div class="controls-bottom-row">
       <button type="button" id="domainManageBtn" class="btn-go" title="Domain yönlendirme ve değiştirme kurallarını yönet">🌐 Domain</button>
       <button type="button" id="toggleFilmSearchSidebarBtn" class="btn-go" title="Sağ yan panelde türlere göre film ara">🔍 Film Ara</button>
+      <button type="button" id="toggleExcludeGenreSidebarBtn" class="btn-go" title="Sağ yan panelde seçilen türleri tüm görünümlerde hariç tut">🚫 Hariç Tut</button>
       <button type="button" id="toggleGenreAddSidebarBtn" class="btn-go" title="Sağ yan panelde (4 kolon) seçili filme tür ekle/yönet">🏷️ Tür Ekle</button>
       <button type="button" id="toggleRelatedSideBySideBtn" class="btn-go" title="Seri veya remake ilişkili filmleri filtre/aramaya dahil edip ilk filmin yanına sırala">🔗 İlişkililer Yanyana</button>
       <button type="button" id="toggleSameMoviesSideBySideBtn" class="btn-go" title="Aktifken mevcut sıralamaya göre gelen filmin yanına isim benzerliği algoritmasıyla eşleşen filmleri toplar">👯 Aynı Filmler Yanyana</button>
@@ -2234,6 +2243,7 @@ body.simple-view .simple-vertical-domain {
   let genreGroupsNamesState = {};
 
   let sidebarSelectedGenreKeys = new Set();
+  let sidebarExcludedGenreKeys = new Set();
   let sidebarMode = null;
   let sidebarTargetMovieId = null;
   let sidebarGenreTempCreatedKeys = [];
@@ -2893,6 +2903,26 @@ body.simple-view .simple-vertical-domain {
     renderSidebar4ColGenreList(sidebarGenreFocusedKey);
   }
 
+  function saveExcludedGenreKeys() {
+    try {
+      localStorage.setItem("excluded_genre_keys", JSON.stringify(Array.from(sidebarExcludedGenreKeys)));
+    } catch (e) {}
+  }
+
+  function updateExcludeGenreButtonUI() {
+    const excludeBtn = document.getElementById("toggleExcludeGenreSidebarBtn");
+    if (!excludeBtn) return;
+    const existingKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
+    sidebarExcludedGenreKeys = new Set(Array.from(sidebarExcludedGenreKeys).filter(k => existingKeys.has(k)));
+    const hasExcluded = sidebarExcludedGenreKeys.size > 0;
+    excludeBtn.classList.toggle("is-exclude-active", hasExcluded);
+    if (hasExcluded) {
+      excludeBtn.title = `Hariç Tutulan Türler (${sidebarExcludedGenreKeys.size} tür seçili — tıklayarak düzenle)`;
+    } else {
+      excludeBtn.title = "Sağ yan panelde seçilen türleri tüm görünümlerde hariç tut";
+    }
+  }
+
   function setSidebarMode(mode) {
     if (sidebarMode === "genre_add" && mode !== "genre_add") {
       cleanupSidebarTempGenres();
@@ -2901,6 +2931,9 @@ body.simple-view .simple-vertical-domain {
 
     if (sidebarMode === "filter" && mode !== "filter") {
       sidebarSelectedGenreKeys.clear();
+    sidebarExcludedGenreKeys.clear();
+    saveExcludedGenreKeys();
+    updateExcludeGenreButtonUI();
     }
 
     sidebarMode = mode;
@@ -2909,18 +2942,24 @@ body.simple-view .simple-vertical-domain {
     const genreAddBtn = document.getElementById("toggleGenreAddSidebarBtn");
     const titleEl = document.getElementById("sidebarPanelTitle");
 
-    document.body.classList.remove("sidebar-open-filter", "sidebar-open-genre-add");
+    document.body.classList.remove("sidebar-open-filter", "sidebar-open-exclude", "sidebar-open-genre-add");
     if (panel) {
       panel.classList.remove("open", "genre-add-mode");
     }
     if (filterBtn) filterBtn.classList.remove("is-open");
     if (genreAddBtn) genreAddBtn.classList.remove("is-open");
+    updateExcludeGenreButtonUI();
 
     if (mode === "filter") {
       if (panel) panel.classList.add("open");
       document.body.classList.add("sidebar-open-filter");
       if (filterBtn) filterBtn.classList.add("is-open");
       if (titleEl) titleEl.innerText = "🏷️ Türlere Göre Filtrele";
+      renderMovies(false);
+    } else if (mode === "exclude") {
+      if (panel) panel.classList.add("open");
+      document.body.classList.add("sidebar-open-exclude");
+      if (titleEl) titleEl.innerText = "🚫 Hariç Tutulacak Türler";
       renderMovies(false);
     } else if (mode === "genre_add") {
       if (panel) panel.classList.add("open", "genre-add-mode");
@@ -3213,13 +3252,17 @@ body.simple-view .simple-vertical-domain {
     const listbox = document.getElementById("sidebarGenreListbox");
     if (!listbox) return;
 
+    const isExcludeMode = (sidebarMode === "exclude");
     const existingKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
     sidebarSelectedGenreKeys = new Set(Array.from(sidebarSelectedGenreKeys).filter(k => existingKeys.has(k)));
+    sidebarExcludedGenreKeys = new Set(Array.from(sidebarExcludedGenreKeys).filter(k => existingKeys.has(k)));
+    updateExcludeGenreButtonUI();
+
+    const activeSet = isExcludeMode ? sidebarExcludedGenreKeys : sidebarSelectedGenreKeys;
 
     const coOccurringGenreKeys = new Set();
-    (candidateMovies || []).forEach(movie => {
-      const mGenres = getGenreGroupsForMovie(movie.film_ID);
-      mGenres.forEach(g => {
+    if (isExcludeMode) {
+      genreMoviesGroupsState.forEach(g => {
         if (Array.isArray(g) && g.length >= 2) {
           const visibleMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
           if (visibleMembers.length >= 1) {
@@ -3227,10 +3270,22 @@ body.simple-view .simple-vertical-domain {
           }
         }
       });
-    });
+    } else {
+      (candidateMovies || []).forEach(movie => {
+        const mGenres = getGenreGroupsForMovie(movie.film_ID);
+        mGenres.forEach(g => {
+          if (Array.isArray(g) && g.length >= 2) {
+            const visibleMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+            if (visibleMembers.length >= 1) {
+              coOccurringGenreKeys.add(g[0]);
+            }
+          }
+        });
+      });
+    }
 
     const visibleGenreKeySet = new Set(coOccurringGenreKeys);
-    sidebarSelectedGenreKeys.forEach(k => visibleGenreKeySet.add(k));
+    activeSet.forEach(k => visibleGenreKeySet.add(k));
 
     const items = [];
     genreMoviesGroupsState.forEach(g => {
@@ -3238,7 +3293,7 @@ body.simple-view .simple-vertical-domain {
       const gKey = g[0];
       if (!visibleGenreKeySet.has(gKey)) return;
       const visibleMembers = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
-      if (visibleMembers.length < 1 && !sidebarSelectedGenreKeys.has(gKey)) return;
+      if (visibleMembers.length < 1 && !activeSet.has(gKey)) return;
 
       items.push({
         groupKey: gKey,
@@ -3256,9 +3311,10 @@ body.simple-view .simple-vertical-domain {
 
     const frag = document.createDocumentFragment();
     items.forEach(item => {
-      const isChecked = sidebarSelectedGenreKeys.has(item.groupKey);
+      const isChecked = activeSet.has(item.groupKey);
       const row = document.createElement("div");
-      row.className = "sidebar-genre-item" + (isChecked ? " checked-row" : "");
+      const activeClass = isChecked ? (isExcludeMode ? " excluded-row" : " checked-row") : "";
+      row.className = "sidebar-genre-item" + activeClass;
       row.dataset.groupKey = item.groupKey;
 
       const cb = document.createElement("input");
@@ -3266,10 +3322,20 @@ body.simple-view .simple-vertical-domain {
       cb.checked = isChecked;
 
       const toggleSelection = () => {
-        if (cb.checked) {
-          sidebarSelectedGenreKeys.add(item.groupKey);
+        if (isExcludeMode) {
+          if (cb.checked) {
+            sidebarExcludedGenreKeys.add(item.groupKey);
+          } else {
+            sidebarExcludedGenreKeys.delete(item.groupKey);
+          }
+          saveExcludedGenreKeys();
+          updateExcludeGenreButtonUI();
         } else {
-          sidebarSelectedGenreKeys.delete(item.groupKey);
+          if (cb.checked) {
+            sidebarSelectedGenreKeys.add(item.groupKey);
+          } else {
+            sidebarSelectedGenreKeys.delete(item.groupKey);
+          }
         }
         renderMovies(false);
       };
@@ -3440,6 +3506,15 @@ body.simple-view .simple-vertical-domain {
       const res = cleanAndSanitizeGroups(parsedG, parsedN, 1, "genre");
       genreMoviesGroupsState = res.groups;
       genreGroupsNamesState = res.names;
+    }
+
+    const rExcludedGenres = localStorage.getItem("excluded_genre_keys");
+    if (rExcludedGenres) {
+      const parsedEx = JSON.parse(rExcludedGenres);
+      if (Array.isArray(parsedEx)) {
+        const validGKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
+        sidebarExcludedGenreKeys = new Set(parsedEx.map(String).filter(k => validGKeys.has(k)));
+      }
     }
 
     const rAltUrls = localStorage.getItem("alternative_urls_map");
@@ -5169,6 +5244,7 @@ body.simple-view .simple-vertical-domain {
       remake_groups_names: remakeGroupsNamesState,
       genre_movies_groups: genreMoviesGroupsState,
       genre_groups_names: genreGroupsNamesState,
+      excluded_genre_keys: Array.from(sidebarExcludedGenreKeys),
       alternative_urls_map: alternativeUrlsState,
       domain_replacement_rules_text: domainRulesRawText,
       raw_local_storage: allLocalStorageEntries
@@ -5370,6 +5446,22 @@ body.simple-view .simple-vertical-domain {
     saveGenreGroups();
 
     syncAllConnectedGenres();
+
+    if (Array.isArray(data.excluded_genre_keys)) {
+      const validGKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
+      sidebarExcludedGenreKeys = new Set(data.excluded_genre_keys.map(String).filter(k => validGKeys.has(k)));
+      saveExcludedGenreKeys();
+    } else {
+      const rEx = localStorage.getItem("excluded_genre_keys");
+      if (rEx) {
+        try {
+          const parsedEx = JSON.parse(rEx);
+          const validGKeys = new Set(genreMoviesGroupsState.map(g => g[0]));
+          sidebarExcludedGenreKeys = new Set((Array.isArray(parsedEx) ? parsedEx : []).map(String).filter(k => validGKeys.has(k)));
+        } catch (e) {}
+      }
+    }
+    updateExcludeGenreButtonUI();
 
     if (data.alternative_urls_map) {
       alternativeUrlsState = data.alternative_urls_map;
@@ -6828,14 +6920,16 @@ body.simple-view .simple-vertical-domain {
         if (watchlistSelection === "linked_only") {
           const g = getSeriesGroupForMovie(fid);
           if (!g) return false;
-          const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+          const visibleG = (showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]))
+            .filter(id => !isExcludedByGenre({ film_ID: id }));
           if (visibleG.length < 1) return false;
         }
 
         if (watchlistSelection === "remake_only") {
           const g = getRemakeGroupForMovie(fid);
           if (!g) return false;
-          const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+          const visibleG = (showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]))
+            .filter(id => !isExcludedByGenre({ film_ID: id }));
           if (visibleG.length < 1) return false;
         }
 
@@ -6843,7 +6937,8 @@ body.simple-view .simple-vertical-domain {
           const gs = getGenreGroupsForMovie(fid);
           if (!gs || gs.length === 0) return false;
           const hasVisible = gs.some(g => {
-            const visibleG = showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]);
+            const visibleG = (showHidden ? g.slice(1) : g.slice(1).filter(id => !hiddenMoviesState[id]))
+              .filter(id => !isExcludedByGenre({ film_ID: id }));
             return visibleG.length >= 1;
           });
           if (!hasVisible) return false;
@@ -6920,6 +7015,17 @@ body.simple-view .simple-vertical-domain {
         );
       }
 
+      function isExcludedByGenre(movie) {
+        if (!sidebarExcludedGenreKeys || sidebarExcludedGenreKeys.size === 0) return false;
+        const movieGenreKeys = getMovieGenreKeySet(movie.film_ID);
+        for (const exKey of sidebarExcludedGenreKeys) {
+          if (movieGenreKeys.has(exKey)) {
+            return true;
+          }
+        }
+        return false;
+      }
+
       function matchesSidebarGenres(movie) {
         if (!sidebarSelectedGenreKeys || sidebarSelectedGenreKeys.size === 0) return true;
         const movieGenreKeys = getMovieGenreKeySet(movie.film_ID);
@@ -6959,6 +7065,10 @@ body.simple-view .simple-vertical-domain {
       let filtered = allMovies.filter(movie => {
         const fid = String(movie.film_ID);
 
+        if (isExcludedByGenre(movie)) {
+          return false;
+        }
+
         if (hiddenMoviesState[fid] && !showHidden) {
           return false;
         }
@@ -6985,6 +7095,7 @@ body.simple-view .simple-vertical-domain {
 
       const genreSidebarCandidates = allMovies.filter(movie => {
         const fid = String(movie.film_ID);
+        if (isExcludedByGenre(movie)) return false;
         if (hiddenMoviesState[fid] && !showHidden) return false;
         if (activeRelationFilterSet) {
           if (!activeRelationFilterSet.set.has(fid)) return false;
@@ -7258,8 +7369,12 @@ body.simple-view .simple-vertical-domain {
 
     document.getElementById("domainManageBtn").addEventListener("click", openDomainRulesPopup);
 
+    updateExcludeGenreButtonUI();
     document.getElementById("toggleFilmSearchSidebarBtn").addEventListener("click", () => {
       setSidebarMode(sidebarMode === "filter" ? null : "filter");
+    });
+    document.getElementById("toggleExcludeGenreSidebarBtn").addEventListener("click", () => {
+      setSidebarMode(sidebarMode === "exclude" ? null : "exclude");
     });
 
     document.getElementById("toggleGenreAddSidebarBtn").addEventListener("click", () => {

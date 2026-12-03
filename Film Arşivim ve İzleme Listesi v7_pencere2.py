@@ -2,9 +2,7 @@
 
 # Her yedeklemede güncelleyin
 SURUM_NOTU = \
-"""Bir önceki commit (c1e763) saçmaladı. Ondan önceki kod (ana_kod_v4_4_5.py) ile devam ettim.
-
-Bu sürümde Yedekle / Geri Yükle otomatik hale getirildi.
+"""Hariç tut butonu eklendi (gösterilmeyecek türler)
 """
 
 #kaydet ve 30 sn bekle
