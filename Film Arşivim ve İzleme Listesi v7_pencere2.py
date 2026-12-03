@@ -2,11 +2,9 @@
 
 # Her yedeklemede güncelleyin
 SURUM_NOTU = \
-"""Film Ara sidebarı 2 kolon yapıldı. Tümünü Seç ve Temizle butonları eklendi.
+"""Bir önceki commit (c1e763) saçmaladı. Ondan önceki kod (ana_kod_v4_4_5.py) ile devam ettim.
 
-Ama domain adı gene dik gelmeye başladı
-Tür adları renklendi (ben istemediğim halde)
-Başka sürpriz varmı, bilmiyorum :)
+Bu sürümde Yedekle / Geri Yükle otomatik hale getirildi.
 """
 
 #kaydet ve 30 sn bekle
