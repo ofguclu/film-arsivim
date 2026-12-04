@@ -2,7 +2,7 @@
 
 # Her yedeklemede güncelleyin
 SURUM_NOTU = \
-"""Üst barın görünümü değiştirildi
+"""İzleme Listelerine ekleyen checkbox'lar, radiobutton'a çevrildi.
 """
 
 #kaydet ve 30 sn bekle

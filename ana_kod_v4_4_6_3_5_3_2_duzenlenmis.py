@@ -182,18 +182,18 @@ def main():
     top: 0;
     z-index: 1000;
     background-color: inherit;
-    padding-top: 4px;
-    padding-bottom: 11px;
+    padding-top: 2px;
+    padding-bottom: 6px;
     border-bottom: 1px solid var(--border-color);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .controls {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 3px;
     background: #181818;
-    padding: 9px 12px;
+    padding: 5px 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
     align-items: stretch;
@@ -205,21 +205,21 @@ def main():
   .controls-collapse-subrow {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
     align-items: center;
   }
 
   .controls-row-2 {
-    padding-top: 6px;
+    padding-top: 3px;
     border-top: 1px solid #282828;
   }
 
   .controls-collapsible-panel {
     display: none;
     flex-direction: column;
-    gap: 7px;
-    padding-top: 7px;
+    gap: 3px;
+    padding-top: 3px;
     border-top: 1px dashed #333;
   }
 
@@ -422,7 +422,7 @@ def main():
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    padding: 6px 10px;
+    padding: 3px 9px;
     font-size: 11px;
     color: var(--text-color);
     min-width: 155px;
@@ -434,11 +434,11 @@ def main():
     align-items: center;
     font-weight: bold;
     color: #f5c518;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
   .filter-sliders-wrapper {
     position: relative;
-    height: 18px;
+    height: 15px;
     display: flex;
     align-items: center;
   }
@@ -1107,14 +1107,17 @@ body.simple-view .simple-vertical-domain {
     border-radius: 4px;
     backdrop-filter: blur(2px);
   }
-  .watchlist-checkbox {
+  .watchlist-checkbox,
+  .watchlist-radio {
     width: 11px;
     height: 11px;
     cursor: pointer;
     accent-color: var(--accent-color);
     opacity: 0.9;
+    margin: 0;
   }
-  .watchlist-checkbox:hover { opacity: 1; transform: scale(1.15); }
+  .watchlist-checkbox:hover,
+  .watchlist-radio:hover { opacity: 1; transform: scale(1.15); }
 
   .card-position-badge {
     position: absolute;
@@ -6039,16 +6042,31 @@ body.simple-view .simple-vertical-domain {
 
   function updateWatchlist(listNum, movieId, isChecked) {
     try {
-      if (listNum === 1) {
-        watchlist1State[movieId] = isChecked;
-        localStorage.setItem("watchlist_ids", JSON.stringify(watchlist1State));
-      } else if (listNum === 2) {
-        watchlist2State[movieId] = isChecked;
-        localStorage.setItem("watchlist_ids2", JSON.stringify(watchlist2State));
-      } else if (listNum === 3) {
-        watchlist3State[movieId] = isChecked;
-        localStorage.setItem("watchlist_ids3", JSON.stringify(watchlist3State));
+      const fid = String(movieId);
+      if (isChecked) {
+        watchlist1State[fid] = (listNum === 1);
+        watchlist2State[fid] = (listNum === 2);
+        watchlist3State[fid] = (listNum === 3);
+      } else {
+        if (listNum === 1) watchlist1State[fid] = false;
+        if (listNum === 2) watchlist2State[fid] = false;
+        if (listNum === 3) watchlist3State[fid] = false;
       }
+
+      localStorage.setItem("watchlist_ids", JSON.stringify(watchlist1State));
+      localStorage.setItem("watchlist_ids2", JSON.stringify(watchlist2State));
+      localStorage.setItem("watchlist_ids3", JSON.stringify(watchlist3State));
+
+      const cardEl = document.querySelector(`[data-movie-id-card="${fid}"]`);
+      if (cardEl) {
+        const r1 = cardEl.querySelector('input[data-wl-num="1"]');
+        const r2 = cardEl.querySelector('input[data-wl-num="2"]');
+        const r3 = cardEl.querySelector('input[data-wl-num="3"]');
+        if (r1) r1.checked = !!watchlist1State[fid];
+        if (r2) r2.checked = !!watchlist2State[fid];
+        if (r3) r3.checked = !!watchlist3State[fid];
+      }
+
       saveStateToStorage();
 
       const currentSelection = document.getElementById("watchlistDropdown").value;
@@ -6056,6 +6074,15 @@ body.simple-view .simple-vertical-domain {
         renderMoviesPreservingScroll();
       }
     } catch (e) {}
+  }
+
+  function toggleWatchlistRadio(event, listNum, movieId) {
+    event.stopPropagation();
+    const fid = String(movieId);
+    const wasSelected = (listNum === 1 && !!watchlist1State[fid]) ||
+                        (listNum === 2 && !!watchlist2State[fid]) ||
+                        (listNum === 3 && !!watchlist3State[fid]);
+    updateWatchlist(listNum, fid, !wasSelected);
   }
 
   function getFormattedTodayDate() {
@@ -6538,10 +6565,10 @@ body.simple-view .simple-vertical-domain {
 
     card.innerHTML = `
       ${verticalDomainHtml}
-      <div class="watchlist-group" title="İzleme Listeleri (1, 2, 3)">
-        <input type="checkbox" class="watchlist-checkbox" ${c1} title="İzleme Listesi 1" onchange="updateWatchlist(1, '${fid}', this.checked)">
-        <input type="checkbox" class="watchlist-checkbox" ${c2} title="İzleme Listesi 2" onchange="updateWatchlist(2, '${fid}', this.checked)">
-        <input type="checkbox" class="watchlist-checkbox" ${c3} title="İzleme Listesi 3" onchange="updateWatchlist(3, '${fid}', this.checked)">
+      <div class="watchlist-group" title="İzleme Listeleri (1, 2, 3 - Sadece biri seçilebilir)">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="1" class="watchlist-radio" ${c1} title="İzleme Listesi 1" onclick="toggleWatchlistRadio(event, 1, '${fid}')">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="2" class="watchlist-radio" ${c2} title="İzleme Listesi 2" onclick="toggleWatchlistRadio(event, 2, '${fid}')">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="3" class="watchlist-radio" ${c3} title="İzleme Listesi 3" onclick="toggleWatchlistRadio(event, 3, '${fid}')">
       </div>
       ${positionBadgeHtml}
       <div class="glorious-group" title="Muhteşem Filmler olarak işaretle">
@@ -6689,13 +6716,13 @@ body.simple-view .simple-vertical-domain {
       <td class="col-center">${escapeHtml(yearDisplay)}</td>
       <td class="col-narrow">${escapeHtml(durationDisplay)}</td>
       <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c1} title="İzleme Listem 1" onchange="updateWatchlist(1, '${fid}', this.checked)">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="1" class="tbl-radio" style="accent-color: var(--accent-color);" ${c1} title="İzleme Listem 1" onclick="toggleWatchlistRadio(event, 1, '${fid}')">
       </td>
       <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c2} title="İzleme Listem 2" onchange="updateWatchlist(2, '${fid}', this.checked)">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="2" class="tbl-radio" style="accent-color: var(--accent-color);" ${c2} title="İzleme Listem 2" onclick="toggleWatchlistRadio(event, 2, '${fid}')">
       </td>
       <td class="col-narrow">
-        <input type="checkbox" class="tbl-cb tbl-cb-wl" ${c3} title="İzleme Listem 3" onchange="updateWatchlist(3, '${fid}', this.checked)">
+        <input type="radio" name="watchlist_radio_${contextPrefix}_${fid}" data-wl-num="3" class="tbl-radio" style="accent-color: var(--accent-color);" ${c3} title="İzleme Listem 3" onclick="toggleWatchlistRadio(event, 3, '${fid}')">
       </td>
       <td class="col-center">
         <input type="checkbox" class="tbl-cb tbl-cb-watched" ${cWatched} title="İzlediklerim" onchange="updateWatched('${fid}', this.checked)">
