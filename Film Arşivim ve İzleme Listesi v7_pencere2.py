@@ -2,7 +2,7 @@
 
 # Her yedeklemede güncelleyin
 SURUM_NOTU = \
-"""Hariç tut butonu eklendi (gösterilmeyecek türler)
+"""Üst barın görünümü değiştirildi
 """
 
 #kaydet ve 30 sn bekle

@@ -190,28 +190,62 @@ def main():
 
   .controls {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
     background: #181818;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    align-items: center;
+    align-items: stretch;
     box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   }
 
-  .controls-bottom-row {
-    flex-basis: 100%;
-    order: 50;
+  .controls-row-1,
+  .controls-row-2,
+  .controls-collapse-subrow {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
     align-items: center;
+  }
+
+  .controls-row-2 {
     padding-top: 6px;
-    margin-top: 2px;
     border-top: 1px solid #282828;
+  }
+
+  .controls-collapsible-panel {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed #333;
+  }
+
+  .controls-collapsible-panel.expanded {
+    display: flex;
+  }
+
+  .btn-collapse-toggle {
+    background: #232323;
+    color: #f5c518;
+    border: 1px solid #444;
+    padding: 5px 9px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .btn-collapse-toggle:hover {
+    background: #333;
+    border-color: #f5c518;
+  }
+  .btn-collapse-toggle.is-expanded {
+    background: #1e293b;
+    color: #93c5fd;
+    border-color: #3b82f6;
   }
 
   input, select, button, a.btn-link { padding: 6px 10px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 4px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
@@ -589,70 +623,8 @@ def main():
   body.simple-view .card-user-actions,
   body.simple-view .card-relation-bar,
   body.simple-view .domain-container,
-  body.simple-view .summary-text,
-  body.simple-view #toggleGenreAddSidebarBtn,
-  body.simple-view #showHiddenLabel,
-  body.simple-view #multiSelectLabel,
-  body.simple-view #sameMoviesSideBySideLabel,
-  body.simple-view #recentMoviesDropdown,
-  body.simple-view #editorLinkBtn,
-  body.simple-view #exportDataBtn,
-  body.simple-view #importDataBtn,
-  body.simple-view #domainFilterDropdown,
-  body.simple-view #countryFilterDropdown,
-  body.simple-view #sortSelect1,
-  body.simple-view #sortSelect2,
-  body.simple-view #pageSizeContainer,
-  body.simple-view .filter-slider-container,
-  body.table-view #toggleGenreAddSidebarBtn,
-  body.table-view #showHiddenLabel,
-  body.table-view #multiSelectLabel,
-  body.table-view #sameMoviesSideBySideLabel,
-  body.table-view #recentMoviesDropdown,
-  body.table-view #editorLinkBtn,
-  body.table-view #exportDataBtn,
-  body.table-view #importDataBtn,
-  body.table-view #domainFilterDropdown,
-  body.table-view #countryFilterDropdown,
-  body.table-view #sortSelect1,
-  body.table-view #sortSelect2,
-  body.table-view #pageSizeContainer,
-  body.table-view .filter-slider-container {
+  body.simple-view .summary-text {
     display: none !important;
-  }
-  body.simple-view .controls,
-  body.table-view .controls {
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px 10px;
-  }
-  body.simple-view .controls > *,
-  body.simple-view .controls-bottom-row > *,
-  body.table-view .controls > *,
-  body.table-view .controls-bottom-row > * {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  body.simple-view .controls-bottom-row,
-  body.table-view .controls-bottom-row {
-    flex-basis: auto;
-    order: 0;
-    flex-wrap: nowrap;
-    gap: 6px;
-    padding-top: 0;
-    margin-top: 0;
-    border-top: none;
-  }
-  body.simple-view .controls-bottom-row .last-id-container,
-  body.simple-view .controls-bottom-row .film-count-badge,
-  body.table-view .controls-bottom-row .last-id-container,
-  body.table-view .controls-bottom-row .film-count-badge {
-    order: -1;
-  }
-  body.simple-view.sidebar-open-genre-add,
-  body.table-view.sidebar-open-genre-add {
-    padding-right: 20px;
   }
   body.simple-view .movie-title {
     display: block;
@@ -1504,12 +1476,7 @@ body.simple-view .simple-vertical-domain {
     text-align: center;
     cursor: default;
   }
-  body.simple-view .last-backup-info-box,
-  body.table-view .last-backup-info-box,
-  body.simple-view #bindFolderBtn,
-  body.table-view #bindFolderBtn {
-    display: none !important;
-  }
+
   .card-details { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; font-size: 12px; gap: 4px; overflow: hidden; }
   .domain-container { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: -1px; white-space: nowrap; overflow: hidden; }
   .domain-left { display: flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -1771,170 +1738,126 @@ body.simple-view .simple-vertical-domain {
 
 <div class="header-container">
   <div class="controls">
-    <div class="search-box-wrap">
-      <input type="text" id="searchInput" placeholder="Ara (ör: ali ak || veli)..." style="width: 165px;">
-      <button type="button" id="searchBtn" class="btn-search" title="Ara (veya Enter'a basın)">🔍</button>
-    </div>
-
-    <div class="multi-select-dropdown" id="domainFilterDropdown">
-      <button type="button" class="multi-select-btn" id="domainFilterBtn" title="Domain seçimi (Çoklu seçim)">
-        <span class="multi-select-btn-text" id="domainFilterBtnText">Tüm Domainler</span>
-        <span>▾</span>
-      </button>
-      <div class="multi-select-menu" id="domainFilterMenu">
-        <input type="text" class="multi-select-search" id="domainFilterSearch" placeholder="Domain ara...">
-        <div class="multi-select-actions">
-          <button type="button" class="multi-select-action-btn" id="domainSelectAllBtn">Tümünü Seç</button>
-          <button type="button" class="multi-select-action-btn" id="domainClearAllBtn">Temizle</button>
+    <!-- 1. SATIR (HER ZAMAN GÖRÜNÜR) -->
+    <div class="controls-row-1">
+      <div class="filter-slider-container" title="Film Yıl Aralığı Filtresi (Sadece mevcut değerler; olmayanlar 0 kabul edilir)">
+        <div class="filter-slider-header">
+          <span>Yıl Aralığı:</span>
+          <span id="yearRangeLabel">Tümü</span>
         </div>
-        <div class="multi-select-options-list" id="domainFilterOptionsList"></div>
-      </div>
-    </div>
-
-    <div class="filter-slider-container" title="Film Yıl Aralığı Filtresi (Sadece mevcut değerler; olmayanlar 0 kabul edilir)">
-      <div class="filter-slider-header">
-        <span>Yıl Aralığı:</span>
-        <span id="yearRangeLabel">Tümü</span>
-      </div>
-      <div class="filter-sliders-wrapper">
-        <input type="range" id="minYearRange" min="0" max="1" step="1" value="0">
-        <input type="range" id="maxYearRange" min="0" max="1" step="1" value="1">
-      </div>
-    </div>
-
-    <div class="multi-select-dropdown" id="countryFilterDropdown">
-      <button type="button" class="multi-select-btn" id="countryFilterBtn" title="Ülke seçimi (Çoklu seçim)">
-        <span class="multi-select-btn-text" id="countryFilterBtnText">Tüm Ülkeler</span>
-        <span>▾</span>
-      </button>
-      <div class="multi-select-menu" id="countryFilterMenu">
-        <input type="text" class="multi-select-search" id="countryFilterSearch" placeholder="Ülke ara...">
-        <div class="multi-select-actions">
-          <button type="button" class="multi-select-action-btn" id="countrySelectAllBtn">Tümünü Seç</button>
-          <button type="button" class="multi-select-action-btn" id="countryClearAllBtn">Temizle</button>
+        <div class="filter-sliders-wrapper">
+          <input type="range" id="minYearRange" min="0" max="1" step="1" value="0">
+          <input type="range" id="maxYearRange" min="0" max="1" step="1" value="1">
         </div>
-        <div class="multi-select-options-list" id="countryFilterOptionsList"></div>
       </div>
-    </div>
 
-    <div class="filter-slider-container" title="Film Süre Aralığı Filtresi (Sadece mevcut süreler; olmayanlar 0 kabul edilir)">
-      <div class="filter-slider-header">
-        <span>Süre (dk):</span>
-        <span id="durationRangeLabel">Tümü</span>
+      <div class="filter-slider-container" title="Film Süre Aralığı Filtresi (Sadece mevcut süreler; olmayanlar 0 kabul edilir)">
+        <div class="filter-slider-header">
+          <span>Süre (dk):</span>
+          <span id="durationRangeLabel">Tümü</span>
+        </div>
+        <div class="filter-sliders-wrapper">
+          <input type="range" id="minDurationRange" min="0" max="1" step="1" value="0">
+          <input type="range" id="maxDurationRange" min="0" max="1" step="1" value="1">
+        </div>
       </div>
-      <div class="filter-sliders-wrapper">
-        <input type="range" id="minDurationRange" min="0" max="1" step="1" value="0">
-        <input type="range" id="maxDurationRange" min="0" max="1" step="1" value="1">
+
+      <div class="filter-slider-container" title="IMDb Puan Aralığı Filtresi (Sadece mevcut puanlar; olmayanlar 0 kabul edilir)">
+        <div class="filter-slider-header">
+          <span>IMDb Puanı:</span>
+          <span id="imdbRangeLabel">Tümü</span>
+        </div>
+        <div class="filter-sliders-wrapper">
+          <input type="range" id="minImdbRange" min="0" max="1" step="1" value="0">
+          <input type="range" id="maxImdbRange" min="0" max="1" step="1" value="1">
+        </div>
       </div>
-    </div>
 
-    <div class="filter-slider-container" title="IMDb Puan Aralığı Filtresi (Sadece mevcut puanlar; olmayanlar 0 kabul edilir)">
-      <div class="filter-slider-header">
-        <span>IMDb Puanı:</span>
-        <span id="imdbRangeLabel">Tümü</span>
+      <div class="filter-slider-container" title="Kendi Puanım Aralığı Filtresi (Sadece verilen puanlar; olmayanlar 0 kabul edilir)">
+        <div class="filter-slider-header">
+          <span>Puanlarım:</span>
+          <span id="myScoreRangeLabel">Tümü</span>
+        </div>
+        <div class="filter-sliders-wrapper">
+          <input type="range" id="minMyScoreRange" min="0" max="1" step="1" value="0">
+          <input type="range" id="maxMyScoreRange" min="0" max="1" step="1" value="1">
+        </div>
       </div>
-      <div class="filter-sliders-wrapper">
-        <input type="range" id="minImdbRange" min="0" max="1" step="1" value="0">
-        <input type="range" id="maxImdbRange" min="0" max="1" step="1" value="1">
-      </div>
-    </div>
 
-    <div class="filter-slider-container" title="Kendi Puanım Aralığı Filtresi (Sadece verilen puanlar; olmayanlar 0 kabul edilir)">
-      <div class="filter-slider-header">
-        <span>Puanlarım:</span>
-        <span id="myScoreRangeLabel">Tümü</span>
-      </div>
-      <div class="filter-sliders-wrapper">
-        <input type="range" id="minMyScoreRange" min="0" max="1" step="1" value="0">
-        <input type="range" id="maxMyScoreRange" min="0" max="1" step="1" value="1">
-      </div>
-    </div>
-
-    <select id="sortSelect1">
-      <option value="default">1. Sıralama</option>
-      <option value="imdb_desc">IMDb (Yüksek -> Düşük)</option>
-      <option value="imdb_asc">IMDb (Düşük -> Yüksek)</option>
-      <option value="year_desc">Yıl (En Yeni)</option>
-      <option value="year_asc">Yıl (En Eski)</option>
-      <option value="title_asc">İsim (A-Z)</option>
-      <option value="title_desc">İsim (Z-A)</option>
-    </select>
-
-    <select id="sortSelect2">
-      <option value="default">2. Sıralama</option>
-      <option value="imdb_desc">IMDb (Yüksek -> Düşük)</option>
-      <option value="imdb_asc">IMDb (Düşük -> Yüksek)</option>
-      <option value="year_desc">Yıl (En Yeni)</option>
-      <option value="year_asc">Yıl (En Eski)</option>
-      <option value="title_asc">İsim (A-Z)</option>
-      <option value="title_desc">İsim (Z-A)</option>
-    </select>
-
-    <select id="watchlistDropdown" style="font-weight: bold; background: #1a1a1a; color: #f5c518; border-color: #444;">
-      <option value="all">📁 Tüm Arşiv</option>
-      <option value="list1">📌 İzleme Listem 1</option>
-      <option value="list2">📌 İzleme Listem 2</option>
-      <option value="list3">📌 İzleme Listem 3</option>
-      <option value="watched">✅ İzlediklerim</option>
-      <option value="glorious">⭐ Muhteşem Filmler</option>
-      <option value="linked_only">🎬 Seri Filmler</option>
-      <option value="remake_only">🎥 Remake-Benzer Filmler</option>
-      <option value="genre_only">🏷️ Türler</option>
-      <option value="no_genre">🏷️ Türü Olmayanlar</option>
-      <option value="no_imdb">⭐ IMDB Puanı Olmayanlar</option>
-      <option value="no_my_score">📝 Benim Puanım Olmayanlar</option>
-      <option value="no_poster">🖼️ Resmi Olmayanlar</option>
-    </select>
-
-    <div class="linked-sort-container" id="linkedSortContainer">
-      <span>Grup Sıralama:</span>
-      <select id="linkedGroupsSortSelect" style="background:#121212; color:#e0e0e0; border:1px solid #444; padding:4px; border-radius:3px; font-size:11px;">
-        <option value="default">Varsayılan</option>
-        <option value="alpha_asc">Alfabetik (A-Z)</option>
-        <option value="alpha_desc">Alfabetik (Z-A)</option>
-        <option value="count_asc">Film Sayısı (Artan)</option>
-        <option value="count_desc">Film Sayısı (Azalan)</option>
+      <select id="sortSelect1">
+        <option value="default">1. Sıralama</option>
+        <option value="imdb_desc">IMDb (Yüksek -> Düşük)</option>
+        <option value="imdb_asc">IMDb (Düşük -> Yüksek)</option>
+        <option value="year_desc">Yıl (En Yeni)</option>
+        <option value="year_asc">Yıl (En Eski)</option>
+        <option value="title_asc">İsim (A-Z)</option>
+        <option value="title_desc">İsim (Z-A)</option>
       </select>
+
+      <select id="sortSelect2">
+        <option value="default">2. Sıralama</option>
+        <option value="imdb_desc">IMDb (Yüksek -> Düşük)</option>
+        <option value="imdb_asc">IMDb (Düşük -> Yüksek)</option>
+        <option value="year_desc">Yıl (En Yeni)</option>
+        <option value="year_asc">Yıl (En Eski)</option>
+        <option value="title_asc">İsim (A-Z)</option>
+        <option value="title_desc">İsim (Z-A)</option>
+      </select>
+
+      <div class="multi-select-dropdown" id="domainFilterDropdown">
+        <button type="button" class="multi-select-btn" id="domainFilterBtn" title="Domain seçimi (Çoklu seçim)">
+          <span class="multi-select-btn-text" id="domainFilterBtnText">Tüm Domainler</span>
+          <span>▾</span>
+        </button>
+        <div class="multi-select-menu" id="domainFilterMenu">
+          <input type="text" class="multi-select-search" id="domainFilterSearch" placeholder="Domain ara...">
+          <div class="multi-select-actions">
+            <button type="button" class="multi-select-action-btn" id="domainSelectAllBtn">Tümünü Seç</button>
+            <button type="button" class="multi-select-action-btn" id="domainClearAllBtn">Temizle</button>
+          </div>
+          <div class="multi-select-options-list" id="domainFilterOptionsList"></div>
+        </div>
+      </div>
+
+      <div class="multi-select-dropdown" id="countryFilterDropdown">
+        <button type="button" class="multi-select-btn" id="countryFilterBtn" title="Ülke seçimi (Çoklu seçim)">
+          <span class="multi-select-btn-text" id="countryFilterBtnText">Tüm Ülkeler</span>
+          <span>▾</span>
+        </button>
+        <div class="multi-select-menu" id="countryFilterMenu">
+          <input type="text" class="multi-select-search" id="countryFilterSearch" placeholder="Ülke ara...">
+          <div class="multi-select-actions">
+            <button type="button" class="multi-select-action-btn" id="countrySelectAllBtn">Tümünü Seç</button>
+            <button type="button" class="multi-select-action-btn" id="countryClearAllBtn">Temizle</button>
+          </div>
+          <div class="multi-select-options-list" id="countryFilterOptionsList"></div>
+        </div>
+      </div>
     </div>
 
-    <label class="show-hidden-label" id="showHiddenLabel" title="Gizlenen filmleri göster/aramalara dahil et">
-      <input type="checkbox" id="showHiddenCheckbox" class="show-hidden-checkbox">
-      <span>👁️ Gizli Olanları Göster</span>
-    </label>
+    <!-- 2. SATIR (HER ZAMAN GÖRÜNÜR) -->
+    <div class="controls-row-2">
+      <div class="search-box-wrap">
+        <input type="text" id="searchInput" placeholder="Ara (ör: ali ak || veli)..." style="width: 165px;">
+        <button type="button" id="searchBtn" class="btn-search" title="Ara (veya Enter'a basın)">🔍</button>
+      </div>
 
-    <label class="show-hidden-label" id="multiSelectLabel" title="Aktifken bir filme tür eklediğinizde veya kaldırdığınızda, filtrelere göre listelenen tüm filmlere uygular">
-      <input type="checkbox" id="multiSelectCheckbox" class="show-hidden-checkbox">
-      <span>☑️ Çoklu Seçim</span>
-    </label>
+      <select id="watchlistDropdown" style="font-weight: bold; background: #1a1a1a; color: #f5c518; border-color: #444;">
+        <option value="all">📁 Tüm Arşiv</option>
+        <option value="list1">📌 İzleme Listem 1</option>
+        <option value="list2">📌 İzleme Listem 2</option>
+        <option value="list3">📌 İzleme Listem 3</option>
+        <option value="watched">✅ İzlediklerim</option>
+        <option value="glorious">⭐ Muhteşem Filmler</option>
+        <option value="linked_only">🎬 Seri Filmler</option>
+        <option value="remake_only">🎥 Remake-Benzer Filmler</option>
+        <option value="genre_only">🏷️ Türler</option>
+        <option value="no_genre">🏷️ Türü Olmayanlar</option>
+        <option value="no_imdb">⭐ IMDB Puanı Olmayanlar</option>
+        <option value="no_my_score">📝 Benim Puanım Olmayanlar</option>
+        <option value="no_poster">🖼️ Resmi Olmayanlar</option>
+      </select>
 
-
-    <div class="last-id-container">
-      <span>Son ID:</span>
-      <input type="number" id="lastIdInput" min="1" placeholder="ID">
-      <button class="btn-go" id="goBtn">Go</button>
-    </div>
-
-    <select id="recentMoviesDropdown" title="Linkine son tıklanan 30 film (Seçildiğinde Tüm Arşiv'e geçip ilgili filme kaydırır)">
-      <option value="">🕒 Geçmiş (Son 30)</option>
-    </select>
-
-    <button type="button" id="toggleAllGroupsBtn" class="btn-group-toggle" title="Tüm grupları aç/kapat">📂 Tümünü Aç</button>
-
-    <label class="last-id-container" id="pageSizeContainer" title="Sayfa başına gösterilecek film sayısını yazıp Enter'a basın" style="background: #1a1a1a; border-color: #444; color: #f5c518; font-weight: bold;">
-      <span>Film/Sayfa:</span>
-      <input type="number" id="pageSizeInput" min="1" step="1" value="14" style="width: 48px;">
-    </label>
-
-    <span class="film-count-badge" title="Listelenen film sayısı">🎬 <span id="countDisplay">__COUNT_PLACEHOLDER__</span> Film</span>
-
-    <div class="controls-bottom-row">
-      <button type="button" id="domainManageBtn" class="btn-go" title="Domain yönlendirme ve değiştirme kurallarını yönet">🌐 Domain</button>
-      <button type="button" id="toggleFilmSearchSidebarBtn" class="btn-go" title="Sağ yan panelde türlere göre film ara">🔍 Film Ara</button>
-      <button type="button" id="toggleExcludeGenreSidebarBtn" class="btn-go" title="Sağ yan panelde seçilen türleri tüm görünümlerde hariç tut">🚫 Hariç Tut</button>
-      <button type="button" id="toggleGenreAddSidebarBtn" class="btn-go" title="Sağ yan panelde (4 kolon) seçili filme tür ekle/yönet">🏷️ Tür Ekle</button>
-      <button type="button" id="toggleRelatedSideBySideBtn" class="btn-go" title="Seri veya remake ilişkili filmleri filtre/aramaya dahil edip ilk filmin yanına sırala">🔗 İlişkililer Yanyana</button>
-      <button type="button" id="toggleSameMoviesSideBySideBtn" class="btn-go" title="Aktifken mevcut sıralamaya göre gelen filmin yanına isim benzerliği algoritmasıyla eşleşen filmleri toplar">👯 Aynı Filmler Yanyana</button>
-      <a href="film_editor.html" target="_blank" class="btn-go" id="editorLinkBtn" title="details.js Veri Düzenleyicisini Aç">🎬 Film Editörü</a>
       <label class="last-id-container" id="viewModeLabel" title="Görünüm modunu seçin" style="background: #1a1a1a; border-color: #444; color: #f5c518; font-weight: bold;">
         <span>Görünüm</span>
         <select id="viewModeSelect" style="background: #141414; color: #e0e0e0; border: 1px solid #4a4a4a; padding: 3px 6px; border-radius: 4px; font-size: 11px; font-weight: bold;">
@@ -1943,12 +1866,71 @@ body.simple-view .simple-vertical-domain {
           <option value="table">Tablo Görünümü</option>
         </select>
       </label>
-      <button type="button" class="btn-go" id="resetFiltersBtn" title="Sıralamalar hariç tüm filtreleri, aramayı ve aktif grup seçimini sıfırla">🧹 Filtreleri Temizle</button>
-      <button type="button" class="btn-go" id="bindFolderBtn" title="favorilerim.html klasörünü bağla (Otomatik yedekleme ve okuma için)">📁 Klasör Bağla</button>
-      <button type="button" class="btn-go" id="exportDataBtn" title="favorilerim.html klasöründeki localStorageVerileri.json dosyasını yedekleyip günceller">💾 Yedekle</button>
-      <button type="button" class="btn-go" id="importDataBtn" title="localStorageVerileri.json dosyasından geri yükle">📂 Geri Yükle</button>
-      <input type="text" id="lastBackupTimeInput" class="last-backup-info-box" readonly placeholder="Son yedek: Yok" title="Son otomatik veya manuel yedekleme tarihi ve saati">
-      <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+      <button type="button" id="toggleFilmSearchSidebarBtn" class="btn-go" title="Sağ yan panelde türlere göre film ara">🔍 Film Ara</button>
+      <button type="button" id="toggleRelatedSideBySideBtn" class="btn-go" title="Seri veya remake ilişkili filmleri filtre/aramaya dahil edip ilk filmin yanına sırala">🔗 İlişkililer Yanyana</button>
+      <button type="button" id="toggleSameMoviesSideBySideBtn" class="btn-go" title="Aktifken mevcut sıralamaya göre gelen filmin yanına isim benzerliği algoritmasıyla eşleşen filmleri toplar">👯 Aynı Filmler Yanyana</button>
+      <button type="button" id="resetFiltersBtn" class="btn-go" title="Sıralamalar hariç tüm filtreleri, aramayı ve aktif grup seçimini sıfırla">🧹 Filtreleri Temizle</button>
+
+      <span class="film-count-badge" title="Listelenen film sayısı">🎬 <span id="countDisplay">__COUNT_PLACEHOLDER__</span> Film</span>
+
+      <button type="button" id="toggleCollapsibleBarBtn" class="btn-collapse-toggle" title="Ek araçlar panelini aç/kapat" aria-expanded="false">▼ Diğer</button>
+    </div>
+
+    <!-- 3. BÖLÜM (VARSAYILAN COLLAPSE / AÇILIR-KAPANIR) -->
+    <div class="controls-collapsible-panel" id="controlsCollapsiblePanel">
+      <div class="controls-collapse-subrow">
+        <select id="recentMoviesDropdown" title="Linkine son tıklanan 30 film (Seçildiğinde Tüm Arşiv'e geçip ilgili filme kaydırır)">
+          <option value="">🕒 Geçmiş (Son 30)</option>
+        </select>
+
+        <div class="last-id-container">
+          <span>Son ID:</span>
+          <input type="number" id="lastIdInput" min="1" placeholder="ID">
+          <button class="btn-go" id="goBtn">Go</button>
+        </div>
+
+        <button type="button" id="bindFolderBtn" class="btn-go" title="favorilerim.html klasörünü bağla (Otomatik yedekleme ve okuma için)">📁 Klasör Bağla</button>
+        <button type="button" id="exportDataBtn" class="btn-go" title="favorilerim.html klasöründeki localStorageVerileri.json dosyasını yedekleyip günceller">💾 Yedekle</button>
+        <button type="button" id="importDataBtn" class="btn-go" title="localStorageVerileri.json dosyasından geri yükle">📂 Geri Yükle</button>
+        <input type="text" id="lastBackupTimeInput" class="last-backup-info-box" readonly placeholder="Son yedek: Yok" title="Son otomatik veya manuel yedekleme tarihi ve saati">
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+        <div class="linked-sort-container" id="linkedSortContainer">
+          <span>Grup Sıralama:</span>
+          <select id="linkedGroupsSortSelect" style="background:#121212; color:#e0e0e0; border:1px solid #444; padding:4px; border-radius:3px; font-size:11px;">
+            <option value="default">Varsayılan</option>
+            <option value="alpha_asc">Alfabetik (A-Z)</option>
+            <option value="alpha_desc">Alfabetik (Z-A)</option>
+            <option value="count_asc">Film Sayısı (Artan)</option>
+            <option value="count_desc">Film Sayısı (Azalan)</option>
+          </select>
+        </div>
+
+        <button type="button" id="toggleAllGroupsBtn" class="btn-group-toggle" title="Tüm grupları aç/kapat">📂 Tümünü Aç</button>
+
+        <label class="last-id-container" id="pageSizeContainer" title="Sayfa başına gösterilecek film sayısını yazıp Enter'a basın" style="background: #1a1a1a; border-color: #444; color: #f5c518; font-weight: bold;">
+          <span>Film/Sayfa:</span>
+          <input type="number" id="pageSizeInput" min="1" step="1" value="14" style="width: 48px;">
+        </label>
+      </div>
+
+      <div class="controls-collapse-subrow">
+        <label class="show-hidden-label" id="showHiddenLabel" title="Gizlenen filmleri göster/aramalara dahil et">
+          <input type="checkbox" id="showHiddenCheckbox" class="show-hidden-checkbox">
+          <span>👁️ Gizli Olanları Göster</span>
+        </label>
+
+        <label class="show-hidden-label" id="multiSelectLabel" title="Aktifken bir filme tür eklediğinizde veya kaldırdığınızda, filtrelere göre listelenen tüm filmlere uygular">
+          <input type="checkbox" id="multiSelectCheckbox" class="show-hidden-checkbox">
+          <span>☑️ Çoklu Seçim</span>
+        </label>
+
+        <button type="button" id="domainManageBtn" class="btn-go" title="Domain yönlendirme ve değiştirme kurallarını yönet">🌐 Domain</button>
+        <button type="button" id="toggleGenreAddSidebarBtn" class="btn-go" title="Sağ yan panelde (4 kolon) seçili filme tür ekle/yönet">🏷️ Tür Ekle</button>
+        <button type="button" id="toggleExcludeGenreSidebarBtn" class="btn-go" title="Sağ yan panelde seçilen türleri tüm görünümlerde hariç tut">🚫 Hariç Tut</button>
+        <a href="film_editor.html" target="_blank" class="btn-go" id="editorLinkBtn" title="details.js Veri Düzenleyicisini Aç">🎬 Film Editörü</a>
+      </div>
     </div>
   </div>
 
@@ -2645,37 +2627,7 @@ body.simple-view .simple-vertical-domain {
   }
 
   function syncSimpleViewControlsPlacement() {
-    const bottomRow = document.querySelector(".controls-bottom-row");
-    const controls = document.querySelector(".controls");
-    const lastIdBox = document.querySelector(".last-id-container");
-    const countBadge = document.querySelector(".film-count-badge");
-    const recentDrop = document.getElementById("recentMoviesDropdown");
-    const toggleGroupsBtn = document.getElementById("toggleAllGroupsBtn");
-    if (!bottomRow || !controls || !lastIdBox || !countBadge) return;
-
-    if (isSimpleViewMode) {
-      if (lastIdBox.parentElement !== bottomRow) {
-        bottomRow.prepend(lastIdBox);
-      }
-      if (countBadge.parentElement !== bottomRow) {
-        lastIdBox.insertAdjacentElement("afterend", countBadge);
-      }
-    } else {
-      if (lastIdBox.parentElement !== controls) {
-        if (recentDrop && recentDrop.parentElement === controls) {
-          controls.insertBefore(lastIdBox, recentDrop);
-        } else {
-          controls.insertBefore(lastIdBox, bottomRow);
-        }
-      }
-      if (countBadge.parentElement !== controls) {
-        if (toggleGroupsBtn && toggleGroupsBtn.parentElement === controls) {
-          toggleGroupsBtn.insertAdjacentElement("afterend", countBadge);
-        } else {
-          controls.insertBefore(countBadge, bottomRow);
-        }
-      }
-    }
+    // Tüm görünümlerde üst bar yerleşimi aynı kaldığı için öğe taşınmaz.
   }
 
   function hidePosterHoverTooltip() {
@@ -2782,9 +2734,6 @@ body.simple-view .simple-vertical-domain {
   function setViewMode(nextMode) {
     if (nextMode !== "complex" && nextMode !== "simple" && nextMode !== "table") {
       nextMode = "complex";
-    }
-    if ((nextMode === "simple" || nextMode === "table") && sidebarMode === "genre_add") {
-      setSidebarMode(null);
     }
     viewMode = nextMode;
     try {
@@ -7366,6 +7315,17 @@ body.simple-view .simple-vertical-domain {
     syncSimpleViewControlsPlacement();
     updateMultiSelectUI();
     applyRelatedSideBySideUI();
+
+    const toggleCollapsibleBarBtn = document.getElementById("toggleCollapsibleBarBtn");
+    const controlsCollapsiblePanel = document.getElementById("controlsCollapsiblePanel");
+    if (toggleCollapsibleBarBtn && controlsCollapsiblePanel) {
+      toggleCollapsibleBarBtn.addEventListener("click", () => {
+        const isExpanded = controlsCollapsiblePanel.classList.toggle("expanded");
+        toggleCollapsibleBarBtn.classList.toggle("is-expanded", isExpanded);
+        toggleCollapsibleBarBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+        toggleCollapsibleBarBtn.innerText = isExpanded ? "▲ Gizle" : "▼ Diğer";
+      });
+    }
 
     document.getElementById("domainManageBtn").addEventListener("click", openDomainRulesPopup);
 
